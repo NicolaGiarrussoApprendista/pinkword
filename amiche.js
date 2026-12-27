@@ -1,6 +1,6 @@
 // Giocare con le amiche: stanza con link, presenza, saluti e ballo insieme.
 // Tra i telefoni passano solo nome scelto, aspetto, posizione, mossa di ballo e saluti già scritti. Niente testo libero e niente archivio.
-const RETE = {url:'', chiave:''}; // indirizzo wss e chiave pubblica del servizio in tempo reale
+const RETE = {chiave:''}; // chiave Ably limitata al gioco
 const STANZA_MAX = 6;
 const SALUTI = ['Ciao!','Ahah!','Che bella che sei!','Ti voglio bene','Venite qui!','Andiamo a ballare!','Bravissima!','Devo andare, a dopo!'];
 const ASPETTO = [
@@ -10,22 +10,21 @@ const ASPETTO = [
  {n:'Vestito',v:['#ff6fa8','#6db8ff','#58c2a8','#ffc23d','#a980e0','#ff8f86']}];
 const daAspetto = a => {const i=k=>{const n=+String(a||'')[k];return ASPETTO[k].v[n]??ASPETTO[k].v[0]};return{giulia:1,pelle:i(0),capelli:i(1),taglio:i(2),abito:i(3)}};
 
-/* Collegamento: canale pubblico "broadcast" del protocollo Realtime di Supabase, senza librerie */
+/* Collegamento: Ably, un canale per stanza. La libreria (ably.min.js) si scarica solo quando serve.
+   La chiave è pubblica: deve poter solo pubblicare e ricevere sui canali "pinkword:*". */
+const caricaAbly = () => window.Ably?Promise.resolve():caricaAbly.p??=new Promise((si,no)=>{const s=document.createElement('script');s.src='ably.min.js?v=2.30.0';s.onload=si;s.onerror=()=>{caricaAbly.p=null;s.remove();no()};document.head.append(s)});
 const creaRete = (stanza,{ricevi,stato}) => {
- const tema='realtime:pinkword-'+stanza;let ws=null,n=0,batte=0,riprova=0,attesa=0,chiuso=false,unita=false;
- const spedisci=(event,payload,topic=tema)=>{if(ws?.readyState!=1)return false;ws.send(JSON.stringify({topic,event,payload,ref:String(++n),join_ref:topic==tema?'1':null}));return true};
- const cade=()=>{clearInterval(batte);const w=ws;ws=null;if(w){w.onopen=w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch{}}if(unita){unita=false;stato(false)}if(!chiuso){clearTimeout(attesa);attesa=setTimeout(apri,Math.min(30,2**riprova++)*1000)}};
- let risposto=true;
- const apri=()=>{clearTimeout(attesa);if(chiuso||ws)return;risposto=true;try{ws=new WebSocket(`${RETE.url}?apikey=${encodeURIComponent(RETE.chiave)}&vsn=1.0.0`)}catch{return cade()}
-  const w=ws;setTimeout(()=>{if(ws==w&&!unita)cade()},12000);
-  w.onopen=()=>{spedisci('phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}});batte=setInterval(()=>{if(!risposto)return cade();risposto=false;spedisci('heartbeat',{},'phoenix')},20000)};
-  w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.topic=='phoenix'){risposto=true;return}if(d.topic!=tema)return;
-   if(d.event=='phx_reply'&&d.ref=='1'||d.event=='phx_reply'&&!unita){if(d.payload?.status=='ok'){if(!unita){unita=true;riprova=0;stato(true)}}else cade()}
-   else if(d.event=='phx_error'||d.event=='phx_close')cade();
-   else if(d.event=='broadcast'&&d.payload?.event=='g')ricevi(d.payload.payload)};
-  w.onclose=w.onerror=cade};
- n=0;apri();
- return{manda:p=>unita&&spedisci('broadcast',{type:'broadcast',event:'g',payload:p}),chiudi:()=>{chiuso=true;clearTimeout(attesa);if(unita)spedisci('phx_leave',{});cade()},sveglia:()=>{if(!ws){riprova=0;apri()}},unita:()=>unita}};
+ let ab=null,can=null,chiuso=false,unita=false,attesa=0;
+ const segna=v=>{if(!chiuso&&v!=unita){unita=v;stato(v)}};
+ const apri=()=>caricaAbly().then(()=>{if(chiuso||ab)return;
+  ab=new Ably.Realtime({key:RETE.chiave,echoMessages:false,queueMessages:false,useBinaryProtocol:false,disconnectedRetryTimeout:3000,suspendedRetryTimeout:8000,logLevel:0});
+  can=ab.channels.get('pinkword:'+stanza);can.on(c=>segna(c.current=='attached'&&ab.connection.state=='connected'));
+  ab.connection.on(c=>segna(c.current=='connected'&&can.state=='attached'));
+  can.subscribe('g',m=>{if(!chiuso)ricevi(m.data)}).catch(()=>{})}).catch(()=>{if(!chiuso)attesa=setTimeout(apri,5000)});
+ apri();
+ return{manda:p=>{if(!unita)return false;can.publish('g',p).catch(()=>{});return true},
+  chiudi:()=>{chiuso=true;unita=false;clearTimeout(attesa);const a=ab;if(a)setTimeout(()=>{try{a.close()}catch{}},300)}, // il tempo di far partire l'ultimo saluto
+  sveglia:()=>{if(ab&&ab.connection.state!='connected')ab.connect()},unita:()=>unita}};
 
 window.creaAmiche = K => {
  const {THREE,S,$,m,persona,faiAcc,mat,ombra,pan,bt,chiudi,avviso,tic,festa,guad,salva,passo,batti,disco,cam,giulia,pos}=K, PI=Math.PI, KS='giulia.stanza';
@@ -67,7 +66,7 @@ window.creaAmiche = K => {
    // stanza piena: resta chi c'era già (chi entra ora ha tempo di contare le presenti)
    if(ora-entrata<4000&&altre.size>=STANZA_MAX&&!piena){piena=true;setTimeout(()=>{esci();avviso('La stanza è piena: siete già in '+STANZA_MAX)},0)}}};
  const proposta=a=>{if(luogo()=='disco')return;avviso(`${a.n} ti invita a ballare`);const b=el('button','p invito');b.textContent='Vai a ballare';b.onclick=()=>{tic();b.remove();if(!K.fermo()&&$('pan').hidden)K.inDisco()};setTimeout(()=>b.remove(),12000)};
- const entra=c=>{if(!RETE.url)return avviso('Il collegamento con le amiche arriva presto');esci(true);ricorda(c);invito=null;piena=false;entrata=performance.now();
+ const entra=c=>{if(!RETE.chiave)return avviso('Il collegamento con le amiche arriva presto');esci(true);ricorda(c);invito=null;piena=false;entrata=performance.now();
   rete=creaRete(c,{ricevi,stato:su=>{if(su){entrata=performance.now();rete.manda({k:'c',i:io});mandaStato();if(!altre.size)setTimeout(()=>{if(rete&&!altre.size)avviso('Stanza aperta: manda il link alle amiche')},2500);conta()}else if(rete)avviso('Collegamento perso, riprovo…')}});conta()};
  const esci=(zitta,riposo)=>{if(!rete)return;rete.manda({k:'v',i:io,m:riposo?1:0});const r=rete;rete=null;r.chiudi();[...altre.values()].forEach(a=>togli(a));sint=0;if(!zitta)avviso('Sei uscita dalla stanza');conta()};
  const saluta=i=>{if(performance.now()-(saluta.t||0)<800)return;saluta.t=performance.now();rete?.manda({k:'e',i:io,e:i});tuo.t=3.5;tuo.e.textContent=SALUTI[i]};
