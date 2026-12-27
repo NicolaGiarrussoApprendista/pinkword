@@ -67,11 +67,11 @@ function persona(l){
  return g}
 function occhiali(t){for(const s of[-1,1])m('t','#5a1238',t,s*.19,-.02,.51,.145,.145,.12,0,s*.2);m('b','#5a1238',t,0,0,.53,.09,.022,.02)}
 const giulia=persona({giulia:1,pelle:'#f8cdb0',capelli:'#7a3b2a',taglio:'lunghi',abito:'#ff6fa8'});
-const acc={};{const t=giulia.u.testa;const n=k=>{const g=new THREE.Group();t.add(g);return acc[k]=g};
+const faiAcc=t=>{const acc={};const n=k=>{const g=new THREE.Group();t.add(g);return acc[k]=g};
  let g=n('stelle');for(const s of[-1,1])m(starG,'#ffc23d',g,s*.4,.32,.42,.13,.13,.13,0,s*.6);
  occhiali(n('occhiali'));g=n('basco');m('s','#c21f66',g,.08,.52,-.08,.5,.17,.46,0,0,-.18);m('s','#c21f66',g,.13,.71,-.08,.05);
- g=n('corona');m('c','#ffc23d',g,0,.58,-.05,.24,.1,.24);for(let i=0;i<7;i++){const a=i/7*PI*2;m('k','#ffc23d',g,Math.sin(a)*.21,.7,Math.cos(a)*.21-.05,.06,.18,.06)}}
-const vesti=()=>{giulia.u.veste.material=mat(VESTITI.find(v=>v.id==S.abito).col);for(const k in acc)acc[k].visible=S.metti.includes(k)};
+ g=n('corona');m('c','#ffc23d',g,0,.58,-.05,.24,.1,.24);for(let i=0;i<7;i++){const a=i/7*PI*2;m('k','#ffc23d',g,Math.sin(a)*.21,.7,Math.cos(a)*.21-.05,.06,.18,.06)}return acc};const acc=faiAcc(giulia.u.testa);
+const vesti=()=>{giulia.u.veste.material=mat(S.abito=='rosa'?daAspetto(S.io).abito:VESTITI.find(v=>v.id==S.abito).col);for(const k in acc)acc[k].visible=S.metti.includes(k)};
 /* ---------- luccichii ---------- */
 const lucci=(n,f,size,col='#fff')=>{const p=new Float32Array(n*3),q=new Float32Array(n);for(let i=0;i<n;i++){const v=f();p.set(v,i*3);q[i]=Math.random()*99}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('q',new THREE.BufferAttribute(q,1));
  return new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:tempo,s:{value:size},c:{value:new THREE.Color(col)}},
@@ -138,7 +138,9 @@ const casa=(()=>{const s=stanza('#ff8fbd','#ffe3ee','Casa di Giulia'),o={},col=[
  g=n('divano');m('s','#fff',g,4.6,.5,-1,1,.55,1.9);m('s','#ffe0ec',g,5.5,1,-1,.5,.95,1.9);for(const k of[-1,1])m('s','#fff',g,4.8,.8,-1+k*1.75,.9,.6,.45);
  g=n('libreria');m('b','#b0608a',g,2.6,1.5,-5.9,2.6,3,.6);for(let j=0;j<3;j++){m('b','#ffe0ec',g,2.6,.65+j*.9,-5.65,2.3,.72,.2);for(let i=0;i<9;i++)m('b',LIBRI[(i+j)%6].col,g,1.62+i*.24,.58+j*.9,-5.5,.17,.5+(i%3)*.06,.25)}
  return{scena:s,col,o,box:1}})();
+const disco=creaDiscoteca({THREE,m,luce,persona,starG,cuore,scritta,lucci,ombra,paese,colP,EDI});
 /* ---------- stato di gioco ---------- */
+let AM=null,specchio=false;
 let dove='ini',sala=null,scena=paese,bloc=false,meta=null,vicino=null,fuoco=null;const pos=giulia.position;paese.add(giulia);ombra(giulia,0,0,.55);pos.set(0,0,4.6);
 const tasti={},joy={on:false,x:0,y:0};
 let grA=-1;
@@ -198,7 +200,7 @@ function leggi(l,n){if(n<l.p.length)return pan(`<h2>${l.t}</h2><p class="s">${l.
 /* ---------- luoghi ---------- */
 const vai=(s,d,x,z)=>{zitto();bC=null;scena=s;dove=d;s.add(giulia);pos.set(x,0,z);meta=null;giulia.rotation.y=d=='paese'?0:PI;camOk=false;hud()};
 let giroD=0,fumT=0,fumN=0,camOk=false,ultimo=null;
-function entra(e){if(e.tipo=='moda')return moda();if(e.tipo=='libri')return libreria();if(e.tipo=='dolci')return dolci();ultimo=e;
+function entra(e){if(e.tipo=='disco'){ultimo=e;return vai(disco.scena,'disco',0,4.6)}if(e.tipo=='moda')return moda();if(e.tipo=='libri')return libreria();if(e.tipo=='dolci')return dolci();ultimo=e;
  if(e.tipo=='casa'){vai(casa.scena,'casa',0,4.6);if(!S.casa.length)avviso('Casa tua! Arredala dalla Boutique');return}
  if(S.letti.length<e.libri){giu();return avviso(`${e.nome} apre quando avrai letto ${e.libri==1?'un libro':e.libri+' libri'}`)}
  sala=sale[e.idx];sala.clienti.forEach(c=>{c.fatto=false;c.f.visible=true});vai(sala.scena,'sala',0,4.6);{if(S.suoni){VOCI.prepara('Giulia',[ENTRATA[sala.r.id]]);sala.clienti.forEach(c=>VOCI.prepara(c.nome,[c.ciao]))}}fumT=.5;fumN=0}
@@ -225,10 +227,11 @@ function agg(dt,t){tempo.value=t;stella.visible=dove!='ini';stella.rotation.y=t*
   if(x||z)meta=null;else if(meta){x=meta.x-pos.x;z=meta.z-pos.z;meta.t+=dt;if(Math.hypot(x,z)<.2||meta.t>6){meta=null;x=z=0}}}
  let d=Math.hypot(x,z);if(d>1){x/=d;z/=d;d=1}
  if(d>.05){pos.x+=x*7*dt;pos.z+=z*7*dt;let a=Math.atan2(x,z)-giulia.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));giulia.rotation.y+=a*Math.min(1,dt*12);
-  const L=dove=='paese'?colP:dove=='sala'?sala.col:casa.col;for(const c of L){const ex=pos.x-c[0],ez=pos.z-c[1],r=c[2]+.4,q=Math.hypot(ex,ez);if(q<r&&q>0){pos.x=c[0]+ex/q*r;pos.z=c[1]+ez/q*r}}
+  const L=dove=='paese'?colP:dove=='sala'?sala.col:dove=='disco'?disco.col:casa.col;for(const c of L){const ex=pos.x-c[0],ez=pos.z-c[1],r=c[2]+.4,q=Math.hypot(ex,ez);if(q<r&&q>0){pos.x=c[0]+ex/q*r;pos.z=c[1]+ez/q*r}}
   if(dove=='paese'){const q=Math.hypot(pos.x,pos.z);if(q>23){pos.x*=23/q;pos.z*=23/q}if(pos.z>15)pos.z=15}else{pos.x=Math.max(-6.3,Math.min(6.3,pos.x));pos.z=Math.max(-5.8,Math.min(6,pos.z))}}
  passo(giulia,t,d);pos.y=Math.abs(Math.sin(t*11))*.07*d;batti(giulia,t,0);giulia.u.testa.rotation.z=Math.sin(t*1.7)*.035;
  if(dove=='ini'){giulia.rotation.y=Math.sin(t*.8)*.2;giulia.u.bd.rotation.z=1.95+Math.sin(t*7)*.25}else giulia.u.bd.rotation.z=.35;
+ AM?.agg(dt,t,d,scena,bloc);
  if(scena==paese){let vic=null;passanti.forEach((o,i)=>{const n=Math.hypot(o.position.x-pos.x,o.position.z-pos.z)<2.6&&dove=='paese';if(n){vic=o;o.rotation.y=Math.atan2(pos.x-o.position.x,pos.z-o.position.z)}else{o.a+=o.v*dt*5;o.rotation.y=o.a+(o.v>0?PI/2:-PI/2)}o.position.x=Math.sin(o.a)*o.r;o.position.z=Math.cos(o.a)*o.r*.95;passo(o,t*.7+i,n?0:.7);batti(o,t,i)});
   if(vic!=bC){bC=vic;if(vic){bolla.textContent=rnd(PASSANTI);tic()}}}else if(scena!=paese&&dove!='sala')bC=null;
  if(dove=='sala'&&!bloc){fumT-=dt;if(fumT<=0){const id=sala.r.id,lg=sala.r.lingua||'it';if(bC){bC=null;fumT=2.6}else{const E=ESCLAMAZIONI[id],be=sala.clienti.find(c=>c.dia),c=be||rnd(sala.clienti),f=!fumN?ENTRATA[id]:be?E[giroD++%E.length]:rnd(E);bC=fumN?c.o:giulia;bolla.innerHTML=fr(f);if(sala.r.lingua||id=='corallo')parlato([f],lg,fumN?c:IO);fumT=2.8;fumN++}}}
@@ -237,6 +240,7 @@ function agg(dt,t){tempo.value=t;stella.visible=dove!='ini';stella.rotation.y=t*
  // camera
  const st=cam.aspect<.8?1.32:cam.aspect<1.2?1.12:1;
  if(dove=='ini'){mira.set(0,1.55,4.6);cp.set(0,2,4.6+6.2*(cam.aspect<.8?1.1:1))}
+ else if(specchio){giulia.rotation.y=0;mira.set(pos.x,.35,pos.z);cp.set(pos.x,1.9,pos.z+7*st)}
  else if(fuoco){mira.set(fuoco.x*.76,.35,fuoco.z-1);cp.set(fuoco.x*.7,3.1,fuoco.z+5*st)}
  else if(dove=='paese'){mira.set(pos.x,2,pos.z-2.5);cp.set(pos.x,6.4*st,pos.z+9.6*st)}
  else{mira.set(pos.x*.75,cam.aspect<.8?1.9:1.2,pos.z*.6-.9);cp.set(pos.x*.75,7.4*st,pos.z*.6+8.6*st)}
@@ -247,8 +251,8 @@ const mis=()=>{const w=C.clientWidth||innerWidth,h=C.clientHeight||innerHeight;R
 /* limite di gioco */
 let avv=9e9,extra=0,ultT=0,fermo=false;
 const orario=()=>new Date(T.da+FIN).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-const controlla=()=>{const q=resta();if(!q&&!fermo){fermo=true;chiudi();bloc=true;zitto();molla();scriviT();manda();$('az').hidden=true;bolla.hidden=true;$('rip').hidden=false}
- if(q&&fermo){fermo=false;bloc=false;extra=0;avv=9e9;$('rip').hidden=true;hud()}
+const controlla=()=>{const q=resta();if(!q&&!fermo){fermo=true;chiudi();bloc=true;zitto();molla();scriviT();manda();$('az').hidden=true;bolla.hidden=true;$('rip').hidden=false;specchio=false;AM?.pausa()}
+ if(q&&fermo){fermo=false;bloc=false;extra=0;avv=9e9;$('rip').hidden=true;hud();AM?.riprendi()}
  if(fermo)$('rio').textContent=orario();$('min').textContent=q?Math.ceil(q/60)+' min':'Pausa'};
 const conta=dt=>{if(fermo||dove=='ini'||document.hidden)return;if(!T.da||ora()>=T.da+FIN){T={da:ora(),us:0,vis:ora()};avv=9e9}
  T.us+=dt;const q=LIM-T.us;for(const m of[5,1])if(q<=m*60&&avv>m){avv=m;if(q>5)avviso(m==1?'Ultimo minuto: finisci con calma':'Mancano 5 minuti alla pausa')}
@@ -260,7 +264,12 @@ let pr=0,lenti=0,quanti=0;const giro=n=>{if(!window.giuliaFermo)requestAnimation
  // se il telefono fatica, abbassa un po' la nitidezza invece di andare a scatti
  if(v<.5){quanti++;lenti+=v;if(quanti==90){if(lenti/90>.026&&PR>1){PR=Math.max(1,PR-.35);R.setPixelRatio(PR);mis()}quanti=lenti=0}}};
 $('via').textContent='Un momento…';const attendi=Promise.race([collega,new Promise(f=>setTimeout(f,6000))]).then(()=>{$('via').disabled=false;$('via').textContent=S.xp?'Continua':'Gioca';hud();controlla()});
-$('via').onclick=()=>{if(!resta())return controlla();try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();VOCI.audio(AC)}catch{}festa();$('ini').remove();$('hud').hidden=$('meta').hidden=false;dove='paese';hud()};
+$('via').onclick=()=>{if(!resta())return controlla();try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();VOCI.audio(AC)}catch{}festa();$('ini').remove();$('hud').hidden=$('meta').hidden=false;dove='paese';hud();AM.avvia()};
+/* ---------- amiche: vedi amiche.js e discoteca.js ---------- */
+const rifai=l=>{const n=persona(l),t=giulia.u.testa;for(const k in acc)n.u.testa.add(acc[k]);[...giulia.children].forEach(c=>{if(!c.isMesh||c==giulia.u.veste||c.geometry!=G.d)giulia.remove(c)});[...n.children].forEach(c=>giulia.add(c));giulia.u=n.u;vesti()};
+const luogo=id=>dove=='sala'?'sala:'+sala.r.id:dove=='casa'?'casa:'+id:dove;
+AM=creaAmiche({THREE,S,$,m,persona,faiAcc,mat,ombra,pan,bt,chiudi,avviso,tic,festa,guad,salva,passo,batti,disco,cam,giulia,pos,rifai,luogo,fumEl,specchio:v=>{specchio=v},fermo:()=>fermo,AC:()=>AC,finestra:()=>T.da,condivisa:g=>Object.values(G).includes(g)||g==starG||g==cuore,inDisco:()=>{sala=null;entra(disco.edificio)}});
+if(AM.invito())$('itx').textContent='Un’amica ti ha invitata nel paese di Giulia. Si gioca 35 minuti ogni 8 ore.';
 pronto=true;hud();controlla();requestAnimationFrame(giro);
-Object.assign(prova,{S,agg,pos,entra:i=>entra(EDI.find(e=>e.id==i)),cl:i=>parla(sala.clienti[i]),disegna:()=>R.render(scena,cam),info:R.info,vicino:()=>vicino,hud,moda,libreria,conta,controlla,T:()=>T,setT:t=>{T=t},LIM,FIN,fum:()=>bolla.innerText});window.giuliaProva=prova;
+Object.assign(prova,{AM:AM.prova,disco,S,agg,pos,entra:i=>entra(EDI.find(e=>e.id==i)),cl:i=>parla(sala.clienti[i]),disegna:()=>R.render(scena,cam),info:R.info,vicino:()=>vicino,hud,moda,libreria,conta,controlla,T:()=>T,setT:t=>{T=t},LIM,FIN,fum:()=>bolla.innerText});window.giuliaProva=prova;
 }

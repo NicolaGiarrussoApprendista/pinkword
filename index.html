@@ -41,11 +41,21 @@ button.p{background:var(--rosa);color:#fff;background:#d82a72}button:active{tran
 .row{display:flex;gap:9px;margin-top:10px}.row button{flex:1}.row button:not(.p){background:var(--velo)}
 .lib{display:grid;gap:9px;margin-bottom:10px}.lib button{display:grid;grid-template-columns:14px 1fr auto;gap:12px;text-align:left;background:var(--velo);align-items:center;padding-left:10px}
 .lib i{width:14px;height:48px;border-radius:4px}.lib small{display:block;font:600 14px Nunito,system-ui,sans-serif}
-#av{position:fixed;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;font:600 18px Fredoka,system-ui,sans-serif;border-radius:20px;padding:12px 20px;text-align:center;pointer-events:none;max-width:86%;transition:opacity .4s}
+#av{position:fixed;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;font:600 18px Fredoka,system-ui,sans-serif;border-radius:20px;padding:12px 20px;text-align:center;pointer-events:none;max-width:86%;transition:opacity .4s;z-index:4}
 #ini{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(8vh + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
 #ini h1{margin:0;font-size:clamp(44px,13vw,76px);line-height:.95;color:#fff;-webkit-text-stroke:10px #c21f66;paint-order:stroke fill}
 #ini p{background:var(--carta);border-radius:20px;padding:12px 18px;max-width:360px;margin:0 0 14px}
 #ini button{pointer-events:auto;font-size:21px;min-height:60px;padding:0 44px;border-radius:32px}
+.lato{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;justify-items:end}
+.lato button{min-width:58px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--carta);box-shadow:0 4px 0 #e79dbd}.lato b:empty{display:none}
+.pista{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:min(94%,430px)}
+.pista button{padding:8px 10px;font-size:15px;background:var(--carta)}.pista button.on{background:#d82a72;color:#fff}
+.balla #az{bottom:calc(136px + env(safe-area-inset-bottom,0px))}.balla .lato{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.sint{position:fixed;left:50%;transform:translateX(-50%);top:calc(112px + env(safe-area-inset-top,0px));width:200px;background:var(--carta);border-radius:14px;padding:6px 12px;font:600 14px Fredoka,sans-serif;text-align:center}.sint i{display:block;height:8px;border-radius:9px;background:var(--velo);overflow:hidden}.sint b{display:block;height:100%;width:0;background:var(--rosa)}
+.nome{position:fixed;left:0;top:0;background:#5a1238e0;color:#fff;border-radius:12px;padding:2px 9px;font:600 14px Fredoka,sans-serif;pointer-events:none;max-width:200px;text-align:center}.nome.dice{background:#fff;color:var(--ink);padding:6px 12px}
+.invito{position:fixed;left:0;right:0;margin:auto;width:max-content;bottom:calc(200px + env(safe-area-inset-bottom,0px));z-index:3}
+#pan input{width:100%;min-height:50px;border:2px solid #e79dbd;border-radius:16px;padding:8px 14px;margin:0 0 10px;font:600 18px Nunito,sans-serif;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
+.tin{display:inline-block;width:46px;height:16px;border-radius:8px;border:2px solid #fff}.link{word-break:break-all;user-select:all;-webkit-user-select:all}.chi p{margin:0 0 6px!important}
 #min{background:#d82a72!important}
 #rip{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;background:#ffc0d9f2;z-index:5}
 #rip h2{margin:0;font-size:36px;line-height:1.05;color:#a3164f}#rip p{margin:0;max-width:330px;font-size:18px}#rio{display:block;font:700 60px/1.1 Fredoka,system-ui,sans-serif;color:#d82a72}
@@ -65,11 +75,13 @@ button.p{background:var(--rosa);color:#fff;background:#d82a72}button:active{tran
 <div id="av" role="status" style="opacity:0"></div>
 <div id="rip" role="dialog" aria-label="Pausa" hidden><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4f93" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path fill="#ffc23d" d="M17 3l.9 2 2.100.200-1.600 1.500.500 2.100L17 7.700l-1.900 1.100.500-2.100L14 5.200l2.100-.200z"/></svg><h2>Giulia va a riposare</h2><p>Hai giocato 35 minuti: è il momento di una pausa.</p><p>Il paese riapre alle <b id="rio"></b></p><p>I tuoi progressi sono al sicuro. Fai due passi, chiama qualcuno o apri un libro vero.</p></div>
 <div id="ini"><h1>Il paese di Giulia</h1><div><p id="itx">Trascina il dito per camminare, o tocca dove vuoi andare. Si gioca 35 minuti ogni 8 ore.</p><button class="p" id="via" disabled>Un momento…</button></div></div>
-<script src="three.min.js?v=2"></script>
-<script src="dati.js?v=2"></script>
-<script src="lingue.js?v=2"></script>
-<script src="ordini.js?v=2"></script>
-<script src="registrate.js?v=2"></script>
-<script src="voci.js?v=2"></script>
-<script src="gioco.js?v=2"></script>
+<script src="three.min.js?v=3"></script>
+<script src="dati.js?v=3"></script>
+<script src="lingue.js?v=3"></script>
+<script src="ordini.js?v=3"></script>
+<script src="registrate.js?v=3"></script>
+<script src="voci.js?v=3"></script>
+<script src="discoteca.js?v=3"></script>
+<script src="amiche.js?v=3"></script>
+<script src="gioco.js?v=3"></script>
 </body></html>
