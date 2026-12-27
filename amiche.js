@@ -73,7 +73,7 @@ window.creaAmiche = K => {
  const tuo={e:el('div','nome dice',K.fumEl),t:0};tuo.e.hidden=true;
  /* pannelli */
  const link=()=>location.origin+location.pathname+'#amiche='+codice;
- const DOVE=p=>p=='disco'?'in discoteca':p=='paese'?'in paese':p.startsWith('sala:')?'al ristorante '+(RISTORANTI.find(r=>r.id==p.slice(5))?.nome||''):p.startsWith('casa')?'a casa sua':'in giro';
+ const DOVE=p=>p=='disco'?'in discoteca':p=='paese'?'in paese':p.startsWith('sala:')?'al ristorante '+(RISTORANTI.find(r=>r.id==p.slice(5))?.nome||''):p.startsWith('casa')?'a casa sua':p=='volo'?'in volo':p.startsWith('estero:')&&K.nazione(p.slice(7))?'a '+K.nazione(p.slice(7)).citta:'in giro';
  const manda=async()=>{const u=link();if(navigator.share){try{await navigator.share({title:'Il paese di Giulia',text:'Vieni a giocare con me!',url:u});return}catch(e){if(e?.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(u);avviso('Link copiato: incollalo in chat')}catch{pan(`<h2>Il tuo link</h2><p>Tieni premuto per copiarlo.</p><p class="link">${u}</p><div class="col">${bt('x','Fatto','p')}</div>`,{x:apri})}};
  const nomePuo=()=>{const c=$('nam');if(c)S.nome=pulisci(c.value);salva();return S.nome||(avviso('Scrivi il tuo nome'),c?.focus(),'')};
@@ -88,18 +88,19 @@ window.creaAmiche = K => {
   const l=[...altre.values()];
   pan(`<h2>La stanza</h2><p class="s">${rete.unita()?`Siete in ${l.length+1}. Il posto è per ${STANZA_MAX}.`:'Mi sto collegando…'}</p><div class="chi"></div><div class="col">${bt('l','Manda il link alle amiche','p')}${bt('b','Invitale tutte a ballare')}${bt('a','Cambia nome o aspetto')}${bt('n','Cambia link: il vecchio non vale più')}${bt('u','Esci dalla stanza')}${bt('x','Torna al gioco')}</div>`,
    {l:manda,b:()=>{rete?.manda({k:'b',i:io});chiudi();if(luogo()!='disco')K.inDisco()},a:()=>chi({t:'Fatto',f:()=>{mandaStato();fine()}},'Le amiche vedono subito il cambio.'),n:()=>{entra(casuale(12));avviso('Link nuovo: mandalo a chi vuoi');apri()},u:()=>{chiudi();esci()},x:chiudi});
-  const c=$('pan').querySelector('.chi');[{n:(S.nome||'Tu')+' (tu)',p:luogo()},...l].forEach(a=>{const r=el('p','',c);r.textContent=`${a.n}, ${DOVE(a.p)}`})};
+  const c=$('pan').querySelector('.chi');[{n:(S.nome||'Tu')+' (tu)',p:luogo()},...l].forEach(a=>{const r=el('p','',c);r.textContent=`${a.n}, ${DOVE(a.p)}`;
+   if(a.i&&a.p!=luogo()&&/^(disco|paese|sala:|estero:)/.test(a.p)){const b=el('button','',r);b.textContent='Raggiungila';b.onclick=()=>{tic();chiudi();K.raggiungi(a.p)}}})};
  bA.onclick=()=>{tic();if(!$('pan').hidden)return;inizia(-1);apri()};
  bS.onclick=()=>{tic();if(!$('pan').hidden)return;pan(`<h2>Saluta</h2><div class="g2">${SALUTI.map((s,i)=>`<button data-a="s:${i}">${s}</button>`).join('')}</div><div class="col">${bt('x','Chiudi','p')}</div>`,{s:i=>{chiudi();saluta(+i)},x:chiudi})};
  /* nomi sopra la testa */
  const v3=new THREE.Vector3(),etichetta=(e,p,h)=>{v3.set(p.x,h,p.z).project(cam);if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){e.hidden=true;return}e.hidden=false;const w=e.offsetWidth;e.style.transform=`translate(${Math.max(4,Math.min(innerWidth-w-4,(v3.x+1)/2*innerWidth-w/2))}px,${(1-v3.y)/2*innerHeight-e.offsetHeight}px)`};
  /* ogni fotogramma, dopo il passo di Giulia */
  const agg=(dt,t,cammina,scena,occupata)=>{const qui=luogo(),inD=qui=='disco',ora=performance.now(),b=disco.battito();
-  document.body.classList.toggle('balla',inD);lato.hidden=qui=='ini'||occupata;pista.hidden=!inD||occupata;if(mossa>=0&&(!inD||cammina>.05))inizia(-1);
+  document.body.classList.toggle('balla',inD);lato.hidden=qui=='ini'||qui=='volo'||occupata;pista.hidden=!inD||occupata;if(mossa>=0&&(!inD||cammina>.05))inizia(-1);
   if(mossa>=0)disco.balla(giulia,mossa,b);disco.agg(dt,t,inD,mossa);disco.suona(K.AC(),inD&&S.suoni&&!K.fermo());
   let insieme=0;
   altre.forEach(a=>{if(ora-a.t>16000)return togli(a,`${a.n} non è più collegata`);const o=a.o,vis=a.p==qui&&qui!='ini';if(vis&&o.parent!=scena)scena.add(o);o.visible=vis;if(a.dt>0)a.dt-=dt;
-   if(!vis){a.e.hidden=true;return}
+   if(!vis){o.parent?.remove(o);a.e.hidden=true;return}
    const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);let v=0;if(d>7){a.x=a.tx;a.z=a.tz}else if(d>.04){v=Math.min(8.5,Math.max(1.5,d/a.gap));const q=Math.min(1,v*dt/d);a.x+=dx*q;a.z+=dz*q}
    const w=v>0&&d>.15?Math.atan2(dx,dz):a.tr;let g=w-a.r;g=Math.atan2(Math.sin(g),Math.cos(g));a.r+=g*Math.min(1,dt*10);o.position.x=a.x;o.position.z=a.z;
    if(a.b>=0&&inD&&d<.3){disco.balla(o,a.b,b);a.ballava=true;if(a.b==mossa)insieme++}

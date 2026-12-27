@@ -8,7 +8,7 @@ from qwen_tts import Qwen3TTSModel
 frasi, rif, modello = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 radice = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 testi = json.load(open(os.path.join(rif, 'testi.json')))
-LINGUE = {'it': 'Italian', 'en': 'English', 'zh': 'Chinese'}
+LINGUE = {'it': 'Italian', 'en': 'English', 'zh': 'Chinese', 'fr': 'French', 'de': 'German', 'es': 'Spanish', 'pt': 'Portuguese', 'ja': 'Japanese', 'ko': 'Korean'}
 torch.set_num_threads(os.cpu_count())
 m = None
 
@@ -24,8 +24,10 @@ def pulisci(x, sr):
     return x
 
 os.makedirs(os.path.join(radice, 'voci'), exist_ok=True)
-for chi in dict.fromkeys(f['chi'] for f in frasi):
-    da = [f for f in frasi if f['chi'] == chi and not os.path.exists(os.path.join(radice, 'voci', f['f']))]
+# le persone dei viaggi condividono alcune voci (campo voce)
+for chi in dict.fromkeys(f.get('voce', f['chi']) for f in frasi):
+    da = [f for f in frasi if f.get('voce', f['chi']) == chi and not os.path.exists(os.path.join(radice, 'voci', f['f']))]
+    da = list({f['f']: f for f in da}.values())
     if not da: continue
     m = m or Qwen3TTSModel.from_pretrained(modello, device_map='cpu', dtype=torch.bfloat16)
     p = m.create_voice_clone_prompt(ref_audio=os.path.join(rif, chi + '.wav'), ref_text=testi[chi])

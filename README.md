@@ -13,6 +13,7 @@ Quando si gioca con le amiche, tra i telefoni della stanza passano in tempo real
 | `voci.js` | Voci dei personaggi: file registrati e scelta della voce del telefono |
 | `voci/`, `registrate.js` | File audio delle voci (sintetiche, generate con Qwen3-TTS, licenza Apache 2.0) e loro elenco |
 | `ordini.js`, `strumenti/` | Ordini fissi dei clienti e strumenti che li creano insieme alle voci |
+| `mondo.js`, `monumenti.js`, `bestie.js` | Viaggi: nazioni, tappe e curiosità, monumenti, animali e oggetti in movimento |
 | `amiche.js` | Stanza con link, amiche in tempo reale, saluti. In `RETE` la chiave pubblica di Ably, limitata ai canali del gioco |
 | `discoteca.js` | Discoteca, mosse di ballo e musica |
 | `ably.min.js` | Libreria Ably 2.30.0 per il tempo reale (licenza Apache 2.0) |
