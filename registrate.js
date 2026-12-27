@@ -60,7 +60,72 @@ window.VOCI_FILE={
 "Ti mostro come si tengono, è facile.": "giulia-ee974100.mp3",
 "Convoco subito un vertice con la forchetta!": "giulia-f50630ba.mp3",
 "Bravissimo, la accompagno io nella scelta.": "giulia-171806f8.mp3",
-"E se non le piace, incolpiamo il cuoco!": "giulia-9d262700.mp3"
+"E se non le piace, incolpiamo il cuoco!": "giulia-9d262700.mp3",
+"Eccomi in Francia! Che meraviglia, la Torre Eiffel!": "giulia-0578e9dd.mp3",
+"Eccomi in Spagna! Che meraviglia, la Sagrada Família!": "giulia-40cca544.mp3",
+"Eccomi in Portogallo! Che meraviglia, la Torre di Belém!": "giulia-7c42f3b1.mp3",
+"Eccomi nel Regno Unito! Che meraviglia, il Big Ben!": "giulia-9ff78c5f.mp3",
+"Eccomi in Irlanda! Che meraviglia, le scogliere di Moher!": "giulia-6c83669a.mp3",
+"Eccomi in Germania! Che meraviglia, la Porta di Brandeburgo!": "giulia-4eed7dfc.mp3",
+"Eccomi nei Paesi Bassi! Che meraviglia, i mulini a vento!": "giulia-55e385b3.mp3",
+"Eccomi in Belgio! Che meraviglia, l’Atomium!": "giulia-99bffe80.mp3",
+"Eccomi in Svizzera! Che meraviglia, il Cervino!": "giulia-7058274e.mp3",
+"Eccomi in Austria! Che meraviglia, la ruota del Prater!": "giulia-dfd36802.mp3",
+"Eccomi in Grecia! Che meraviglia, il Partenone!": "giulia-dcfd4fe9.mp3",
+"Eccomi in Svezia! Che meraviglia, le case di Gamla Stan!": "giulia-3d2d31c6.mp3",
+"Eccomi in Norvegia! Che meraviglia, le casette sul fiordo!": "giulia-3f2ba75c.mp3",
+"Eccomi in Islanda! Che meraviglia, il geyser Strokkur!": "giulia-affa4507.mp3",
+"Eccomi in Danimarca! Che meraviglia, la Sirenetta!": "giulia-3d799085.mp3",
+"Eccomi in Finlandia! Che meraviglia, il villaggio di Babbo Natale!": "giulia-5a45c7a2.mp3",
+"Eccomi in Polonia! Che meraviglia, la basilica di Santa Maria!": "giulia-51d7a118.mp3",
+"Eccomi in Cechia! Che meraviglia, il Ponte Carlo!": "giulia-457adf20.mp3",
+"Eccomi in Ungheria! Che meraviglia, il Parlamento sul Danubio!": "giulia-925844f6.mp3",
+"Eccomi in Croazia! Che meraviglia, le mura di Dubrovnik!": "giulia-fc7b9a36.mp3",
+"Eccomi in Ucraina! Che meraviglia, la cattedrale di Santa Sofia!": "giulia-9516b1ff.mp3",
+"Eccomi in Marocco! Che meraviglia, la torre della Koutoubia!": "giulia-21d40f1a.mp3",
+"Eccomi in Egitto! Che meraviglia, le piramidi e la Sfinge!": "giulia-cb29da4d.mp3",
+"Eccomi in Tunisia! Che meraviglia, le case bianche e blu!": "giulia-910ce7f3.mp3",
+"Eccomi in Senegal! Che meraviglia, il Monumento al Rinascimento Africano!": "giulia-b8187b02.mp3",
+"Eccomi in Ghana! Che meraviglia, l’Arco dell’Indipendenza!": "giulia-42913555.mp3",
+"Eccomi in Kenya! Che meraviglia, la savana con le giraffe!": "giulia-e68ecf34.mp3",
+"Eccomi in Tanzania! Che meraviglia, il Kilimangiaro!": "giulia-f9e371f1.mp3",
+"Eccomi in Etiopia! Che meraviglia, la chiesa scavata nella roccia!": "giulia-f40fa3e5.mp3",
+"Eccomi in Madagascar! Che meraviglia, il viale dei baobab!": "giulia-426c65d1.mp3",
+"Eccomi in Sudafrica! Che meraviglia, la Montagna della Tavola!": "giulia-e5237333.mp3",
+"Eccomi in Turchia! Che meraviglia, la Moschea Blu!": "giulia-4b12bfff.mp3",
+"Eccomi in Giordania! Che meraviglia, il Tesoro di Petra!": "giulia-f0843ccd.mp3",
+"Eccomi negli Emirati Arabi! Che meraviglia, il Burj Khalifa!": "giulia-89d12d8f.mp3",
+"Eccomi in India! Che meraviglia, il Taj Mahal!": "giulia-f577b718.mp3",
+"Eccomi in Nepal! Che meraviglia, lo stupa di Boudhanath e l’Everest!": "giulia-19fe2bd5.mp3",
+"Eccomi in Sri Lanka! Che meraviglia, la Roccia del Leone!": "giulia-6215c7b5.mp3",
+"Eccomi in Thailandia! Che meraviglia, il tempio Wat Arun!": "giulia-0d77b61b.mp3",
+"Eccomi in Vietnam! Che meraviglia, gli scogli di Ha Long!": "giulia-71228a33.mp3",
+"Eccomi in Cambogia! Che meraviglia, Angkor Wat!": "giulia-3e871818.mp3",
+"Eccomi in Cina! Che meraviglia, la Grande Muraglia!": "giulia-def179c3.mp3",
+"Eccomi in Giappone! Che meraviglia, il monte Fuji e il torii!": "giulia-cf4c9428.mp3",
+"Eccomi in Corea del Sud! Che meraviglia, il palazzo Gyeongbokgung!": "giulia-d532bf20.mp3",
+"Eccomi in Indonesia! Che meraviglia, il tempio sul lago Bratan!": "giulia-580f2c8e.mp3",
+"Eccomi nelle Filippine! Che meraviglia, le Colline di Cioccolato!": "giulia-defeeace.mp3",
+"Eccomi in Mongolia! Che meraviglia, le ger dei nomadi!": "giulia-e525d858.mp3",
+"Eccomi a Singapore! Che meraviglia, Marina Bay e i superalberi!": "giulia-e7788cc9.mp3",
+"Eccomi negli Stati Uniti! Che meraviglia, la Statua della Libertà!": "giulia-0b471c9c.mp3",
+"Eccomi in Canada! Che meraviglia, le cascate del Niagara!": "giulia-b3992849.mp3",
+"Eccomi in Messico! Che meraviglia, la piramide di Kukulkán!": "giulia-b5794e79.mp3",
+"Eccomi a Cuba! Che meraviglia, le auto d’epoca dell’Avana!": "giulia-623ccf05.mp3",
+"Eccomi in Costa Rica! Che meraviglia, il vulcano Arenal!": "giulia-5ccfb31c.mp3",
+"Eccomi in Colombia! Che meraviglia, le case colorate di Cartagena!": "giulia-ae08dd98.mp3",
+"Eccomi in Perù! Che meraviglia, Machu Picchu!": "giulia-87a49fee.mp3",
+"Eccomi in Bolivia! Che meraviglia, il deserto di sale!": "giulia-e96b3bc4.mp3",
+"Eccomi in Brasile! Che meraviglia, il Cristo Redentore!": "giulia-b3d228f6.mp3",
+"Eccomi in Argentina! Che meraviglia, l’Obelisco e il tango!": "giulia-d182dbb6.mp3",
+"Eccomi in Cile! Che meraviglia, i moai!": "giulia-69a80a39.mp3",
+"Eccomi in Australia! Che meraviglia, l’Opera House!": "giulia-d10cef02.mp3",
+"Eccomi in Nuova Zelanda! Che meraviglia, le casette nelle colline!": "giulia-c3723878.mp3",
+"Eccomi nelle Figi! Che meraviglia, la capanna sulla laguna!": "giulia-b1b30047.mp3",
+"Eccomi nella Valle dei Panda! Quanti sono, che teneri!": "giulia-74aedebf.mp3",
+"Eccomi a Xi’an! Quante lanterne, sembra un sogno!": "giulia-5daa2039.mp3",
+"Eccomi alle isole Phi Phi! Che mare, è verde come una gemma!": "giulia-7b8325b5.mp3",
+"Eccomi a Chiang Mai! Guarda il cielo, è pieno di luci!": "giulia-fa6b8d70.mp3"
 },
 "Beppe": {
 "Giulia! Il lago oggi era una tavola, ma il sole sei tu.": "beppe-4878c430.mp3",
@@ -684,5 +749,475 @@ window.VOCI_FILE={
 "Ramen stasera no, grazie.": "nonno-aldo-46d43418.mp3",
 "Allora, vorrei Onigiri, Tè matcha, Mochi e Ramen.": "nonno-aldo-667470d3.mp3",
 "Allora, vorrei Tè matcha, Onigiri, Tempura e Ramen.": "nonno-aldo-3d3cfb00.mp3"
+},
+"Camille": {
+"Bonjour !": "ef-d355ad2c.mp3",
+"La nostra torre doveva restare in piedi vent’anni, poi non l’abbiamo più smontata. E ricordati: quando entri in un negozio, prima si dice buongiorno!": "ef-daca600d.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-be32c4ea.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-1e3b2e0d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-2fffc5df.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-9879a0e2.mp3"
+},
+"Lucía": {
+"¡Hola, guapa!": "lf-1344c468.mp3",
+"Questa chiesa la disegnò Gaudí, e la costruiscono da più di cento anni. Noi non abbiamo fretta: a cena si va anche alle dieci!": "lf-56fcab9c.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Tiago": {
+"Olá!": "lm-a9aecfa4.mp3",
+"Da questo fiume partivano le navi verso mari sconosciuti. Noi abbiamo una parola, saudade: è la nostalgia di qualcosa che ami.": "lm-fd600be0.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lm-668b6ce9.mp3",
+"Giusto! Si vede che ascolti davvero.": "lm-07523faa.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lm-419a4734.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lm-847a8ca3.mp3"
+},
+"Harry": {
+"Hello, love!": "nm-13c786c8.mp3",
+"Tutti dicono Big Ben guardando la torre, ma Big Ben è il nome della campana! E qui la fila si rispetta sempre.": "nm-c1b61027.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nm-b67455a8.mp3",
+"Giusto! Si vede che ascolti davvero.": "nm-deb11fa8.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nm-1a3d6d55.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nm-7a186949.mp3"
+},
+"Aoife": {
+"Il nostro simbolo è l’arpa, la trovi anche sulle monete. E al pub, la sera, chi ha uno strumento si siede e suona con gli altri.": "nf-dce9fd27.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nf-101c1950.mp3",
+"Giusto! Si vede che ascolti davvero.": "nf-2841b4d7.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nf-1caa2ad5.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nf-582c18b0.mp3"
+},
+"Jonas": {
+"Guten Tag!": "em-522b9d94.mp3",
+"Per quasi trent’anni un muro ha diviso questa città, proprio qui accanto. Oggi sotto la porta passano tutti, e se hai un appuntamento, arriva puntuale!": "em-ba1b81b2.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "em-1600f280.mp3",
+"Giusto! Si vede che ascolti davvero.": "em-772dbdb1.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "em-19e1b80e.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "em-3e4d7414.mp3"
+},
+"Sanne": {
+"Una buona parte del nostro paese sta sotto il livello del mare. I mulini servivano a pompare via l’acqua, e adesso ci muoviamo tutti in bicicletta.": "ef-e0b7ac31.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-04c329a6.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-2df40ac5.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-163d8395.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-afacf02b.mp3"
+},
+"Lotte": {
+"Da noi le lingue ufficiali sono tre: olandese, francese e tedesco. Per andare d’accordo serve pazienza, e un piatto di patatine aiuta sempre!": "ef-93597d23.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-be32c4ea.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-1e3b2e0d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-2fffc5df.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-9879a0e2.mp3"
+},
+"Urs": {
+"Qui il Cervino lo chiamiamo Matterhorn. Abbiamo quattro lingue nazionali, e una è il romancio: la parlano in pochi, ma ci teniamo tantissimo.": "em-47a544b4.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "em-21262d52.mp3",
+"Giusto! Si vede che ascolti davvero.": "em-e9101173.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "em-13dfd712.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "em-3bea14a8.mp3"
+},
+"Liesl": {
+"A Vienna puoi restare al caffè per ore con una tazza sola, nessuno ti manda via. E d’inverno balliamo il valzer in centinaia di balli!": "ef-ff3a9070.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-04c329a6.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-2df40ac5.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-163d8395.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-afacf02b.mp3"
+},
+"Eleni": {
+"Il Partenone era il tempio di Atena, la dea che dà il nome alla città. La parola filoxenia vuol dire amicizia verso lo straniero: quindi sei a casa!": "ef-ad7bb5ab.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-be32c4ea.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-1e3b2e0d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-2fffc5df.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-9879a0e2.mp3"
+},
+"Astrid": {
+"Noi ci fermiamo tutti i giorni per la fika: un caffè, un dolcetto e due chiacchiere. Non è solo una pausa, è stare insieme.": "ef-992cef81.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-04c329a6.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-2df40ac5.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-163d8395.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-afacf02b.mp3"
+},
+"Lars": {
+"D’inverno, qui al nord, il cielo si riempie di aurore verdi. D’estate invece il sole non tramonta, e nessuno sa più quando andare a dormire!": "em-7b226c10.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "em-1600f280.mp3",
+"Giusto! Si vede che ascolti davvero.": "em-772dbdb1.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "em-19e1b80e.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "em-3e4d7414.mp3"
+},
+"Björk Anna": {
+"Questo geyser spruzza ogni pochi minuti, quindi occhio ai capelli! Qui ci chiamiamo per nome, anche il presidente.": "ef-f4f03077.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-be32c4ea.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-1e3b2e0d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-2fffc5df.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-9879a0e2.mp3"
+},
+"Mikkel": {
+"La Sirenetta viene da una fiaba di Andersen, e tutti la immaginano più grande! A noi piace la hygge: candele, amici e niente fretta.": "em-26ad23ce.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "em-21262d52.mp3",
+"Giusto! Si vede che ascolti davvero.": "em-e9101173.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "em-13dfd712.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "em-3bea14a8.mp3"
+},
+"Aino": {
+"Qui passa il Circolo Polare Artico, e Babbo Natale riceve tutto l’anno. Per scaldarci c’è la sauna, che abbiamo quasi in ogni casa!": "ef-503b6944.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "ef-04c329a6.mp3",
+"Giusto! Si vede che ascolti davvero.": "ef-2df40ac5.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "ef-163d8395.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "ef-afacf02b.mp3"
+},
+"Kasia": {
+"Senti la tromba? Dalla torre suona ogni ora, e la melodia si interrompe all’improvviso, in ricordo di una vecchia leggenda.": "sf-da0b24b6.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "sf-75b20512.mp3",
+"Giusto! Si vede che ascolti davvero.": "sf-24adbf9e.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "sf-78578e08.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "sf-45227e83.mp3"
+},
+"Pavel": {
+"Noi ci salutiamo con ahoj, come i marinai, e non abbiamo neanche il mare! Sul ponte ci sono trenta statue: prova a contarle.": "sm-aa33327e.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "sm-74d759dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "sm-7b5471de.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "sm-19ee2731.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "sm-44305cd1.mp3"
+},
+"Zsófia": {
+"Buda sta di qua e Pest di là dal Danubio: insieme fanno Budapest. E noi, come i cinesi, diciamo prima il cognome e poi il nome!": "sf-abb8c286.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "sf-75b20512.mp3",
+"Giusto! Si vede che ascolti davvero.": "sf-24adbf9e.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "sf-78578e08.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "sf-45227e83.mp3"
+},
+"Marko": {
+"Guarda che mura! Ci puoi camminare sopra e fare tutto il giro della città vecchia. E lo sai che la cravatta prende il nome dai croati?": "sm-efbaf8c9.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "sm-74d759dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "sm-7b5471de.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "sm-19ee2731.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "sm-44305cd1.mp3"
+},
+"Oksana": {
+"Queste cupole hanno quasi mille anni di storia. A Pasqua decoriamo le uova con la cera, si chiamano pysanky, e ogni disegno ha un significato.": "sf-79989f86.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "sf-75b20512.mp3",
+"Giusto! Si vede che ascolti davvero.": "sf-24adbf9e.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "sf-78578e08.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "sf-45227e83.mp3"
+},
+"Khadija": {
+"Il tè alla menta si versa dall’alto, così fa la schiuma. Offrirlo vuol dire: sei il benvenuto. Quindi siediti, che ne beviamo un bicchiere!": "mf-99e8556d.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mf-5962303c.mp3",
+"Giusto! Si vede che ascolti davvero.": "mf-9c102cf6.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mf-fea230dd.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mf-d89f941b.mp3"
+},
+"Karim": {
+"La Grande Piramide ha più di quattromila anni, ed è stata per secoli l’edificio più alto del mondo. Mica male, eh?": "mm-3fb59af7.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mm-49affc18.mp3",
+"Giusto! Si vede che ascolti davvero.": "mm-3db6a7c2.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mm-7e8ae8f6.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mm-41a38895.mp3"
+},
+"Leila": {
+"Vedi? Qui è tutto bianco e blu, porte e finestre. E dove oggi c’è Tunisi, vicino al mare, una volta c’era la grande Cartagine.": "mf-aac33f0f.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mf-5962303c.mp3",
+"Giusto! Si vede che ascolti davvero.": "mf-9c102cf6.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mf-fea230dd.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mf-d89f941b.mp3"
+},
+"Awa": {
+"Qui abbiamo una parola bellissima: teranga, l’ospitalità. Si mangia tutti dallo stesso piatto grande, e per l’ospite c’è sempre posto.": "af-13fcafaf.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "af-f5d0a96f.mp3",
+"Giusto! Si vede che ascolti davvero.": "af-e8bfaaaf.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "af-210ffea2.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "af-e37c946d.mp3"
+},
+"Kofi": {
+"Io mi chiamo Kofi perché sono nato di venerdì. Da noi il giorno in cui nasci ti regala un nome. E tu, di che giorno sei?": "am-a748baab.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "am-5e9626dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "am-06a8ba78.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "am-52283f7f.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "am-d236c459.mp3"
+},
+"Wanjiru": {
+"Piano piano, che le giraffe si spaventano! Ogni anno di qui passano gli gnu, più di un milione, in cerca di erba fresca.": "af-8149e3b5.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "af-f5d0a96f.mp3",
+"Giusto! Si vede che ascolti davvero.": "af-e8bfaaaf.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "af-210ffea2.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "af-e37c946d.mp3"
+},
+"Juma": {
+"Il Kilimangiaro è la montagna più alta dell’Africa, e in cima c’è il ghiaccio. Noi diciamo pole pole: piano piano, e ci arrivi.": "am-1e70fab2.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "am-5e9626dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "am-06a8ba78.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "am-52283f7f.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "am-d236c459.mp3"
+},
+"Hana": {
+"Questa chiesa non l’hanno costruita: l’hanno scavata nella roccia, dall’alto in basso! E il caffè è nato proprio da noi, lo sai?": "af-21c16f5c.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "af-f5d0a96f.mp3",
+"Giusto! Si vede che ascolti davvero.": "af-e8bfaaaf.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "af-210ffea2.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "af-e37c946d.mp3"
+},
+"Hery": {
+"I baobab tengono l’acqua nel tronco, per questo sono così ciccioni. E i lemuri, in natura, vivono solo sulla nostra isola!": "am-1898d5c9.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "am-5e9626dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "am-06a8ba78.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "am-52283f7f.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "am-d236c459.mp3"
+},
+"Thandi": {
+"Sawubona, in zulu, vuol dire: ti vedo. Mi piace come saluto, no? Abbiamo undici lingue parlate, e da poco anche quella dei segni è ufficiale.": "af-182e2504.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "af-f5d0a96f.mp3",
+"Giusto! Si vede che ascolti davvero.": "af-e8bfaaaf.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "af-210ffea2.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "af-e37c946d.mp3"
+},
+"Elif": {
+"Istanbul sta su due continenti: attraversi il ponte e passi dall’Europa all’Asia. E se entri in una casa, togliti le scarpe!": "mf-a2e27d25.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mf-5962303c.mp3",
+"Giusto! Si vede che ascolti davvero.": "mf-9c102cf6.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mf-fea230dd.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mf-d89f941b.mp3"
+},
+"Omar": {
+"Per arrivare qui hai camminato in mezzo a due pareti di roccia, vero? Petra l’hanno scavata i Nabatei, nella pietra rosa. Il tuo colore!": "mm-9e486651.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mm-49affc18.mp3",
+"Giusto! Si vede che ascolti davvero.": "mm-3db6a7c2.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mm-7e8ae8f6.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mm-41a38895.mp3"
+},
+"Mariam": {
+"Quello è il grattacielo più alto del mondo, supera gli ottocento metri! E pensa che qui, non tanto tempo fa, si pescavano le perle.": "mf-d41fc36b.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "mf-5962303c.mp3",
+"Giusto! Si vede che ascolti davvero.": "mf-9c102cf6.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "mf-fea230dd.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "mf-d89f941b.mp3"
+},
+"Anjali": {
+"Il Taj Mahal lo fece costruire un imperatore per la moglie che amava. Guardalo all’alba: il marmo diventa rosa!": "if-9ac3e594.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "if-4dfb9084.mp3",
+"Giusto! Si vede che ascolti davvero.": "if-2cfd0bea.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "if-8e7d4ced.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "if-34e94fc2.mp3"
+},
+"Pemba": {
+"Quelle bandierine colorate portano le preghiere nel vento. E là dietro c’è l’Everest: noi lo chiamiamo Sagarmatha.": "im-d6fae85b.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "im-521fe46c.mp3",
+"Giusto! Si vede che ascolti davvero.": "im-bace470d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "im-ad05f0e3.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "im-49b95a1f.mp3"
+},
+"Nimal": {
+"Lassù, in cima alla roccia, c’era il palazzo di un re! Ayubowan vuol dire: che tu possa vivere a lungo. Bello, no?": "im-481baafc.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "im-521fe46c.mp3",
+"Giusto! Si vede che ascolti davvero.": "im-bace470d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "im-ad05f0e3.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "im-49b95a1f.mp3"
+},
+"Mali": {
+"Qui si saluta con il wai: mani giunte e un piccolo inchino. E la testa non si tocca mai, è la parte più preziosa del corpo.": "of-dfa5f541.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3",
+"Quante isole, eh? Quelle rocce altissime spuntano dritte dal mare. Togli le scarpe, qui si vive scalzi e si dice sabai sabai: con calma.": "of-8eb5e0fa.mp3",
+"Qui al nord ci sono le montagne, i templi e gli elefanti. Quando entri in un tempio, copri le spalle e lascia le scarpe fuori.": "of-cd218376.mp3",
+"Il tuk-tuk si chiama così per il rumore che faceva il motore: tuk, tuk, tuk! Sali, facciamo un giro?": "of-b0653040.mp3",
+"Qui la spesa si fa in barca: frutta, fiori, zuppe calde. E la cuoca cucina seduta, senza rovesciare niente!": "of-a22cc218.mp3",
+"I nastri colorati sulla prua sono un omaggio allo spirito che protegge la barca. Mai salirci sopra con i piedi!": "of-42fa6f6e.mp3",
+"Le tartarughe marine tornano a deporre le uova sulla spiaggia dove sono nate. Le guardiamo da lontano, piano piano.": "of-5448363d.mp3",
+"Il cocco si beve appena aperto, con la cannuccia, e poi si mangia la polpa con il cucchiaino. Buonissimo!": "of-70de85d0.mp3",
+"La Thailandia ha più di mille isole! Alcune sono così piccole che ci sta solo una palma. Quale scegli?": "of-260475d4.mp3",
+"L’elefante è il simbolo del nostro paese. Qui vivono liberi: si guardano, si lavano, ma non si cavalcano.": "of-9581d90e.mp3",
+"I piccoli ci mettono mesi a imparare a usare la proboscide. Per questo, ogni tanto, ci inciampano sopra!": "of-94a680cc.mp3",
+"A novembre lasciamo volare le lanterne, e con loro i pensieri tristi. Il cielo si riempie di stelle dorate.": "of-b9158eac.mp3",
+"Ad aprile, per il nostro Capodanno, ci bagniamo tutti per strada, con secchi e pistole ad acqua. È un augurio, giuro!": "of-b20b3e3a.mp3"
+},
+"Linh": {
+"Senti che buffo: ciao si dice chào, quasi come da voi! Ha Long vuol dire dove scende il drago, e gli scogli sarebbero i suoi gioielli.": "of-39fc437a.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3"
+},
+"Dara": {
+"Angkor Wat è così importante per noi che è disegnato sulla bandiera. All’alba si specchia nell’acqua: ti conviene svegliarti presto!": "om-67222048.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "om-cb0f66dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "om-beb736d0.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "om-b7a3e232.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "om-a3eace79.mp3"
+},
+"Mei": {
+"你好！": "of-e98a2e55.mp3",
+"La Muraglia è lunga migliaia di chilometri, quindi oggi ne facciamo solo un pezzetto! Quando ricevi un regalo, prendilo con due mani.": "of-3251ec2e.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3",
+"Benvenuta nella valle! Conta i panda, se ci riesci: ce n’è uno anche sull’albero. Sono tranquilli, ma il bambù non glielo toccare!": "of-f7e5a106.mp3",
+"Stasera è festa! Il rosso porta fortuna, per questo lo vedi dappertutto. E ai bambini si regalano buste rosse con dentro qualche soldino.": "of-308d4cc9.mp3",
+"Questi panda sono venuti in gita! Di solito vivono nelle foreste di bambù, tra le montagne del Sichuan. Vuoi andarci?": "of-321f0329.mp3",
+"Gli aquiloni li abbiamo inventati noi, più di duemila anni fa. Tiralo piano, che sale!": "of-7e4e70b3.mp3",
+"Un panda adulto può mangiare bambù anche per dodici ore al giorno. Praticamente è sempre a tavola, il cliente perfetto per te!": "of-c59ad746.mp3",
+"Appena nato, un panda pesa più o meno cento grammi, come una mela piccola. E guarda adesso che palla di pelo!": "of-1a30221b.mp3",
+"I panda rotolano giù dai prati anche solo per gioco. Lui lo fa tutto il giorno, non si stanca mai!": "of-c2d3ac0b.mp3",
+"Il panda rosso, in realtà, non è parente stretto del panda: somiglia di più a un procione. Però è bellissimo lo stesso, no?": "of-785b7054.mp3",
+"Per tenere il bambù, il panda ha una specie di sesto dito. Guarda bene la zampa quando ti saluta!": "of-c7e3d0a2.mp3",
+"La danza del drago porta fortuna: più il drago è lungo, più fortuna arriva. Lo muovono tante persone, tutte insieme!": "of-bc3ba5e7.mp3",
+"Sotto terra, vicino a Xi’an, ci sono migliaia di soldati di terracotta. E ogni viso è diverso dagli altri!": "of-16e87a99.mp3",
+"Alla Festa delle Lanterne si scrivono indovinelli sulle lanterne. Chi indovina riceve un piccolo regalo!": "of-111f2bab.mp3",
+"Il tè si serve in tazze piccole, così resta caldo. E quando qualcuno te lo versa, puoi ringraziare battendo due dita sul tavolo!": "of-d07f8806.mp3"
+},
+"Yuto": {
+"こんにちは！": "om-0422afe5.mp3",
+"In primavera tutti sotto i ciliegi in fiore a fare merenda: si chiama hanami. Il torii rosso, invece, segna l’ingresso di un luogo sacro.": "om-99e0c13a.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "om-cb0f66dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "om-beb736d0.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "om-b7a3e232.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "om-a3eace79.mp3"
+},
+"Jisoo": {
+"안녕하세요!": "of-9b4e4b36.mp3",
+"Se metti l’hanbok, il vestito tradizionale, a palazzo entri gratis! E a tavola si aspetta che cominci la persona più anziana.": "of-b87a52df.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3"
+},
+"Wayan": {
+"Il nostro paese è fatto di più di diecimila isole! A Bali, ogni mattina, lasciamo piccole offerte di fiori per dire grazie.": "om-85c0bf8d.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "om-cb0f66dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "om-beb736d0.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "om-b7a3e232.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "om-a3eace79.mp3"
+},
+"Tala": {
+"Si chiamano Colline di Cioccolato perché, quando è secco, l’erba diventa marrone. Però non provare a morderle, eh!": "of-283e2c4d.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3"
+},
+"Batu": {
+"Questa casa si chiama ger: la smonti, la carichi e la porti con te. I nostri bambini imparano prestissimo ad andare a cavallo.": "om-7c8e2768.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "om-cb0f66dd.mp3",
+"Giusto! Si vede che ascolti davvero.": "om-beb736d0.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "om-b7a3e232.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "om-a3eace79.mp3"
+},
+"Grace": {
+"Qui convivono quattro lingue ufficiali: inglese, malese, cinese e tamil. E per mangiare si va tutti insieme agli hawker centre.": "of-e5d42088.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "of-82457bd0.mp3",
+"Giusto! Si vede che ascolti davvero.": "of-97aded4b.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "of-dcc769be.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "of-da75bb0c.mp3"
+},
+"Jordan": {
+"Hey, welcome!": "nm-924d0ad1.mp3",
+"La Statua della Libertà è un regalo della Francia! In questa città si parlano centinaia di lingue, quindi la tua ci sta benissimo.": "nm-b3e5ee88.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nm-b67455a8.mp3",
+"Giusto! Si vede che ascolti davvero.": "nm-deb11fa8.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nm-1a3d6d55.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nm-7a186949.mp3"
+},
+"Emily": {
+"Metti l’impermeabile, che qui ci si bagna! In Canada le lingue ufficiali sono due, inglese e francese, e lo sciroppo d’acero va su tutto.": "nf-ad7b6799.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nf-101c1950.mp3",
+"Giusto! Si vede che ascolti davvero.": "nf-2841b4d7.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nf-1caa2ad5.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nf-582c18b0.mp3"
+},
+"Guadalupe": {
+"¡Bienvenida!": "lf-0baa366d.mp3",
+"Questa piramide l’hanno fatta i Maya. Il Giorno dei Morti, da noi, non è triste: ci sono fiori, musica e i piatti preferiti di chi ci manca.": "lf-8f2a7bac.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Yasmany": {
+"¡Qué bolá!": "lm-bc3de5aa.mp3",
+"Belle le macchine, eh? Molte hanno più di sessant’anni, e le aggiustiamo con tanta fantasia. Se senti musica, balla e basta!": "lm-1d1c187a.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lm-668b6ce9.mp3",
+"Giusto! Si vede che ascolti davvero.": "lm-07523faa.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lm-419a4734.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lm-847a8ca3.mp3"
+},
+"Valeria": {
+"¡Pura vida!": "lf-c40dd4e7.mp3",
+"Pura vida lo diciamo per tutto: ciao, grazie, va tutto bene! E sai una cosa? Il nostro paese non ha più un esercito dal millenovecentoquarantotto.": "lf-f6a2bf26.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Andrés": {
+"¡Quiubo!": "lm-ec685793.mp3",
+"Cartagena sembra uscita da un romanzo, infatti García Márquez l’amava tanto. E la cumbia nasce qui sulla costa: senti che ritmo!": "lm-c39461a9.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lm-668b6ce9.mp3",
+"Giusto! Si vede che ascolti davvero.": "lm-07523faa.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lm-419a4734.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lm-847a8ca3.mp3"
+},
+"Rosa Quispe": {
+"¡Hola, amiga!": "lf-1d5e2bd8.mp3",
+"Gli Inca hanno costruito tutto questo incastrando le pietre, senza cemento! Respira piano, che siamo in alto. Il lama? Lui non si sposta.": "lf-d550da79.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Nayra": {
+"¡Buen día!": "lf-9e251c18.mp3",
+"Non è neve, è sale! Quando piove diventa uno specchio gigantesco, e ti sembra di camminare nel cielo.": "lf-a697a844.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Rafaela": {
+"Oi, tudo bem?": "lf-7851320b.mp3",
+"Il Cristo tiene le braccia aperte, come per abbracciare tutta la città. E qui parliamo portoghese, non spagnolo, mi raccomando!": "lf-bdd0e7ce.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Martín": {
+"¡Che, hola!": "lm-aac70505.mp3",
+"Tantissimi di noi hanno un nonno italiano! Il mate si beve in compagnia, tutti dalla stessa tazza, e il tango è nato proprio qui.": "lm-6a2b97aa.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lm-668b6ce9.mp3",
+"Giusto! Si vede che ascolti davvero.": "lm-07523faa.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lm-419a4734.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lm-847a8ca3.mp3"
+},
+"Mahina": {
+"I moai sono quasi novecento, e quasi tutti danno le spalle al mare. Guardano le persone, per proteggerle. Un po’ come fai tu ai tavoli!": "lf-fd90ba21.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "lf-d7568b7c.mp3",
+"Giusto! Si vede che ascolti davvero.": "lf-1b42353d.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "lf-a1cefb1b.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "lf-2a6537b2.mp3"
+},
+"Ruby": {
+"G’day, mate!": "nf-0f329faa.mp3",
+"Il tetto dell’Opera sembra fatto di vele, o di conchiglie, scegli tu. E a Natale qui fa caldo: si va in spiaggia!": "nf-73ec8401.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nf-101c1950.mp3",
+"Giusto! Si vede che ascolti davvero.": "nf-2841b4d7.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nf-1caa2ad5.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nf-582c18b0.mp3"
+},
+"Aroha": {
+"Il saluto maori si chiama hongi: ci si tocca naso e fronte, e si condivide il respiro. E qui le pecore sono più delle persone!": "nf-64e8bbc2.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nf-101c1950.mp3",
+"Giusto! Si vede che ascolti davvero.": "nf-2841b4d7.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nf-1caa2ad5.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nf-582c18b0.mp3"
+},
+"Sione": {
+"Bula vuol dire ciao, ma anche vita e salute! Se ti invitano in un villaggio, togliti il cappello: è una forma di rispetto.": "nm-72b6864e.mp3",
+"Esatto! Sei proprio curiosa, mi piace.": "nm-b67455a8.mp3",
+"Giusto! Si vede che ascolti davvero.": "nm-deb11fa8.mp3",
+"Eh no, ma non fa niente. Riprova, dai!": "nm-1a3d6d55.mp3",
+"Assaggia, assaggia! Lo faceva mia nonna.": "nm-7a186949.mp3"
 }
 };
