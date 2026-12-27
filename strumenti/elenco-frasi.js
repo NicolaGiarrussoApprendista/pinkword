@@ -2,7 +2,7 @@
 // Scrive ordini.js (gli ordini possibili di ogni cliente) e l'elenco delle frasi da registrare.
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto'),R=path.join(__dirname,'..');
 const c={};vm.createContext(c);
-vm.runInContext(['dati.js','lingue.js','mondo.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n')+';Object.assign(globalThis,{RISTORANTI,LINGUE,ESCLAMAZIONI,ENTRATA,VESTITI,frasiOrdine,MONDO,RISPOSTE});',c);
+vm.runInContext(['dati.js','lingue.js','mondo.js'].map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n')+';Object.assign(globalThis,{RISTORANTI,LINGUE,ESCLAMAZIONI,ENTRATA,VESTITI,frasiOrdine,MONDO,RISPOSTE,TAPPE,CURIOSITA});',c);
 let sm=7;const caso=()=>{sm=(sm*1103515245+12345)%2147483648;return sm/2147483648},mix=a=>a.map(v=>[caso(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const T=f=>typeof f=='string'?f:f[0],out=[],visti=new Set(),ORD={};
 const agg=(chi,lg,f,voce)=>{if(!f)return;const t=T(f),k=chi+'|'+t;if(visti.has(k))return;visti.add(k);
@@ -18,6 +18,8 @@ for(const r of c.RISTORANTI){const lg=r.lingua||'it',L=c.LINGUE[lg];
    const[O,no]=c.frasiOrdine(r,lg,p,m[q]);agg(n,lg,O);agg(n,lg,no)}}}
 for(const n of c.MONDO){const{nome,voce}=n.chi;agg('Giulia','it',n.arrivo);if(n.saluto[2])agg(nome,n.saluto[2],n.saluto[0],voce);
  [n.dice,...c.RISPOSTE.bene,...c.RISPOSTE.male,...c.RISPOSTE.cibo].forEach(f=>agg(nome,'it',f,voce))}
+for(const n of c.TAPPE){agg('Giulia','it',n.arrivo);agg(n.chi.nome,'it',n.dice,n.chi.voce)}
+for(const id in c.CURIOSITA){const{nome,voce}=[...c.MONDO,...c.TAPPE].find(n=>n.id==id).chi;c.CURIOSITA[id].forEach(q=>agg(nome,'it',q[3],voce))}
 fs.writeFileSync(path.join(R,'ordini.js'),'// Creato da strumenti/elenco-frasi.js: ordini già registrati a voce per ogni cliente.\nwindow.ORDINI='+JSON.stringify(ORD).replace(/("[^"]{2,}":\[\{)/g,'\n$1')+';\n');
 fs.writeFileSync(process.argv[2],JSON.stringify(out,null,0));
 const n={};out.forEach(x=>n[x.chi]=(n[x.chi]||0)+1);console.log(out.length,out.reduce((a,x)=>a+x.t.length,0),n);
