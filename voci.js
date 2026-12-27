@@ -18,7 +18,7 @@ const VOCI = (()=>{
   BUONA=/premium|enhanced|natural|neural|migliorat|ottimizzat|siri|高级|优化|增强/i,
   // voci robotiche o scherzose di iPhone e Mac: mai
   FINTA=/\b(eddy|flo|grandma|grandpa|nonna|nonno|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b|eloquence|espeak|compact/i;
- const cerca=(lg,uomo)=>{if(!elenco.length&&SY)carica();const q=LINGUE[lg].voce,n=v=>v.lang.replace('_','-');let m=null,mp=-1e9;
+ const cerca=(lg,uomo)=>{if(!elenco.length&&SY)carica();if(!LINGUE[lg])return null;const q=LINGUE[lg].voce,n=v=>v.lang.replace('_','-');let m=null,mp=-1e9;
   for(const v of elenco){if(!n(v).startsWith(lg))continue;const s=v.name+' '+v.voiceURI,su=UOMO.test(s.replace(/female/ig,'')),sd=DONNA.test(s);
    const p=(n(v)==q?30:0)+(BUONA.test(s)?25:0)+(/google/i.test(s)?10:0)+(FINTA.test(s)?-100:0)+((uomo?su:sd)?20:0)+((uomo?sd:su)?-5:0);
    if(p>mp){m=v;mp=p}}
