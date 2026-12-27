@@ -158,32 +158,29 @@ const bt=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 /* ---------- voci ---------- */
 const fr=f=>typeof f=='string'?f:`<span lang="${/[\u4e00-\u9fff]/.test(f[0])?'zh-CN':/[öü]|Pota|gnara|Come ala|Che bu|edóm|Mòla/.test(f[0])?'lmo':'en'}">${f[0]}</span>${f[2]?`<small class="py">${f[2]}</small>`:''}${f[1]?`<small class="tr">${f[1]}</small>`:''}`;
-const SY=window.speechSynthesis;let VO=[];const carica=()=>{try{VO=SY.getVoices()}catch{}};if(SY){carica();SY.addEventListener?.('voiceschanged',carica)}
-const voceC=lg=>{if(!VO.length&&SY)carica();const q=LINGUE[lg].voce,n=v=>v.lang.replace('_','-');return VO.find(v=>n(v)==q&&/alice|federica|kate|serena|ting|female|google/i.test(v.name))||VO.find(v=>n(v)==q)||VO.find(v=>n(v).startsWith(lg))};
-const zitto=()=>{try{SY?.cancel()}catch{}};
-const parlato=(ff,lg,tono,coda)=>{if(!S.suoni||!SY)return;const vo=voceC(lg);if(!vo)return;try{if(!coda)SY.cancel();for(const f of ff){if(!f)continue;const u=new SpeechSynthesisUtterance(typeof f=='string'?f:f[0]);u.voice=vo;u.lang=vo.lang;u.pitch=tono;u.rate=lg=='it'?1.02:.88;SY.speak(u)}}catch{}};
-function parla(c){fuoco=c;const lato=c.x>0?-1:1;pos.set(c.x+lato*1.75,0,c.z-.95);giulia.rotation.y=-lato*.75;sala.clienti.forEach(o=>o.o.visible=o.f.visible=o.z<=c.z&&(o==c||!o.fatto||o.z<=c.z));sala.clienti.forEach(o=>o.f.visible=!o.fatto&&o.z<=c.z);const k=sala.r.id+c.nome,v=S.visite[k]||0,r=sala.r,lg=r.lingua||'it',L=LINGUE[lg],tono=c.m?.8:1.05,it=lg=='it';
+const zitto=VOCI.zitto;const parlato=(ff,lg,c,coda)=>{if(S.suoni)VOCI.di(ff,lg,c.nome,c.m,coda)};const IO={nome:'Giulia'};
+function parla(c){fuoco=c;const lato=c.x>0?-1:1;pos.set(c.x+lato*1.75,0,c.z-.95);giulia.rotation.y=-lato*.75;sala.clienti.forEach(o=>o.o.visible=o.f.visible=o.z<=c.z&&(o==c||!o.fatto||o.z<=c.z));sala.clienti.forEach(o=>o.f.visible=!o.fatto&&o.z<=c.z);const k=sala.r.id+c.nome,v=S.visite[k]||0,r=sala.r,lg=r.lingua||'it',L=LINGUE[lg],it=lg=='it';
  const saluto=v?rnd([...L.torna,c.ciao]):c.ciao;
  const ord=mix(r.menu).slice(0,Math.min(4,2+(v>0)+(S.xp>150))),mai=r.menu.find(x=>!ord.includes(x));let bonus=0,ripeti=0,reaz=null;prova.ord=ord;
  const D=k=>c.dia?ESCLAMAZIONI[r.id][c.dia[k][v%c.dia[k].length]]:null,sal=[D('ciao'),saluto].filter(Boolean);
  const V=x=>it?x:r.voci[x][0],Y=x=>r.voci[x][1];
- const asc=f=>voceC(lg)?bt('h','Ascolta'):'',sente=f=>()=>parlato(f,lg,tono);
+ const asc=f=>VOCI.puo(lg,c.nome,f)?bt('h','Ascolta'):'',sente=f=>()=>parlato(f,lg,c);
  const frasi=(...a)=>a.filter(Boolean).map(f=>`<p class="${it?'':'est'}">${fr(f)}</p>`).join('');
- pan(`<h2>${c.nome}</h2>${frasi(...sal)}<div class="col">${[0,1].map(i=>bt('r:'+i,fr(c.r[i]))).join('')}${asc()}</div>`,{h:sente(sal),r:i=>{bonus=+i==c.tipo?3:1;reaz=bonus==3?L.bene:L.gentile;ordina(true,c.r[i])}});parlato(sal,lg,tono);
+ pan(`<h2>${c.nome}</h2>${frasi(...sal)}<div class="col">${[0,1].map(i=>bt('r:'+i,fr(c.r[i]))).join('')}${asc(sal)}</div>`,{h:sente(sal),r:i=>{bonus=+i==c.tipo?3:1;reaz=bonus==3?L.bene:L.gentile;ordina(true,c.r[i])}});parlato(sal,lg,c);
  function ordina(primo,detto){const b=(a,f)=>`<b>${a.map(f).join('</b>, <b>')}</b>`;let O,no;
   if(it){O=[`Allora, vorrei ${lista(ord)}.`];no=[`${mai} stasera no, grazie.`]}
   else if(lg=='en'){O=[`I’d like ${ord.length>1?ord.slice(0,-1).map(V).join(', ')+' and '+V(ord[ord.length-1]):V(ord[0])}, please.`,`Vorrei ${lista(ord)}, per favore.`];no=[`No ${V(mai).replace(/^a pot of /,'')} tonight, thank you.`,`${mai}: stasera no, grazie.`]}
   else{O=[`我想要${ord.map(V).join('、')}。`,`Vorrei ${lista(ord)}.`,`Wǒ xiǎng yào ${ord.map(Y).join(', ')}.`];no=[`今天不要${V(mai)}，谢谢。`,`${mai}: oggi no, grazie.`,`Jīntiān bú yào ${Y(mai)}, xièxie.`]}
   const tutto=[primo&&reaz,O,primo&&no].filter(Boolean);
-  pan(`<h2>${c.nome}</h2>${frasi(...tutto)}<p class="s">Tieni a mente l’ordine: poi lo segni sul taccuino${it?'':', nella sua lingua'}.</p><div class="col">${asc()}${bt('v','Segno tutto!','p')}</div>`,{v:tacc,h:sente(tutto)});
-  if(detto)parlato([detto],lg,1.3);parlato(tutto,lg,tono,!!detto)}
+  pan(`<h2>${c.nome}</h2>${frasi(...tutto)}<p class="s">Tieni a mente l’ordine: poi lo segni sul taccuino${it?'':', nella sua lingua'}.</p><div class="col">${asc(tutto)}${bt('v','Segno tutto!','p')}</div>`,{v:tacc,h:sente(tutto)});
+  if(detto)parlato([detto],lg,IO);parlato(tutto,lg,c,!!detto)}
  function tacc(){zitto();const sc=new Set();const M=mix(r.menu);pan(`<h2>Taccuino</h2><p class="s">Che cosa ha ordinato ${c.nome}? Tocca i piatti.</p><div class="g2">${M.map((x,i)=>`<button data-a="p:${i}" data-n="${x}" aria-pressed="false" lang="${L.voce}">${V(x)}${!it&&Y(x)?`<small>${Y(x)}</small>`:''}</button>`).join('')}</div><div class="row">${bt('q','Può ripetere?')}${bt('ok','In cucina!','p')}</div>`,
-  {p:(i,b)=>{const x=M[i];sc.has(x)?sc.delete(x):sc.add(x);b.classList.toggle('on',sc.has(x));b.setAttribute('aria-pressed',sc.has(x));if(!it&&sc.has(x))parlato([[V(x)]],lg,1.3)},q:()=>{ripeti++;ordina()},ok:()=>{if(!sc.size)return avviso('Il taccuino è vuoto');fine(sc)}})}
+  {p:(i,b)=>{const x=M[i];sc.has(x)?sc.delete(x):sc.add(x);b.classList.toggle('on',sc.has(x));b.setAttribute('aria-pressed',sc.has(x));if(!it&&sc.has(x))parlato([[V(x)]],lg,IO)},q:()=>{ripeti++;ordina()},ok:()=>{if(!sc.size)return avviso('Il taccuino è vuoto');fine(sc)}})}
  function fine(sc){const g=ord.filter(x=>sc.has(x)).length,err=ord.length-g+[...sc].filter(x=>!ord.includes(x)).length,perf=!err;
   let t=Math.max(2,3+g*2-err*2+(perf?3:0)-ripeti)+bonus+(it?0:2),gr=0;if(S.grinta){S.grinta--;gr=1;t=Math.round(t*1.5)}
   c.fatto=true;c.f.visible=false;c.salta=1.6;S.visite[k]=v+1;const ab=perf&&S.abito!='rosa'&&Math.random()<.35?(it?`E ${VESTITI.find(x=>x.id==S.abito).n.toLowerCase().replace('abito','quell’abito')} ti sta d’incanto.`:L.abito):null;
   perf?festa():giu();guad(t,perf?t:Math.ceil(t/2));const F=[D(perf?'ok':'err'),perf?c.ok[v%c.ok.length]:rnd(L.err),ab,D('fine')].filter(Boolean);
-  pan(`<h2>${c.nome}</h2>${frasi(...F)}<p class="s">${perf?'Ordine perfetto':`Ordine giusto: ${lista(ord)}`}. Hai guadagnato <b>${t} token</b>${it?'':', 2 in più per la lingua straniera'}${gr?', con la carica del dolce':''}.</p><div class="col">${asc()}${bt('x',fr(L.grazie),'p')}</div>`,{h:sente(F),x:()=>{chiudi();parlato([L.grazie],lg,1.3);if(sala.clienti.every(c=>c.fatto))malinteso()}});setTimeout(()=>parlato(F,lg,tono),450)}
+  pan(`<h2>${c.nome}</h2>${frasi(...F)}<p class="s">${perf?'Ordine perfetto':`Ordine giusto: ${lista(ord)}`}. Hai guadagnato <b>${t} token</b>${it?'':', 2 in più per la lingua straniera'}${gr?', con la carica del dolce':''}.</p><div class="col">${asc(F)}${bt('x',fr(L.grazie),'p')}</div>`,{h:sente(F),x:()=>{chiudi();parlato([L.grazie],lg,IO);if(sala.clienti.every(c=>c.fatto))malinteso()}});setTimeout(()=>parlato(F,lg,c),450)}
 }
 function malinteso(){const r=sala.r,M=MALINTESI[r.id],l=LIBRI.find(l=>l.id==M.libro);if(S.risolti.includes(r.id))return avviso('Sala servita, bravissima!');
  if(!S.letti.includes(M.libro))return pan(`<h2>${M.titolo}</h2><p>${M.t}</p><p class="s">Giulia sente che c’è un malinteso, ma le mancano le parole. Forse la aiuta «${l.t}» di ${l.a}, in Libreria. Poi torna qui e servi di nuovo la sala.</p><div class="col">${bt('x','Ci torno','p')}</div>`,{x:chiudi});
@@ -237,7 +234,7 @@ function agg(dt,t){tempo.value=t;stella.visible=dove!='ini';stella.rotation.y=t*
  if(dove=='ini'){giulia.rotation.y=Math.sin(t*.8)*.2;giulia.u.bd.rotation.z=1.95+Math.sin(t*7)*.25}else giulia.u.bd.rotation.z=.35;
  if(scena==paese){let vic=null;passanti.forEach((o,i)=>{const n=Math.hypot(o.position.x-pos.x,o.position.z-pos.z)<2.6&&dove=='paese';if(n){vic=o;o.rotation.y=Math.atan2(pos.x-o.position.x,pos.z-o.position.z)}else{o.a+=o.v*dt*5;o.rotation.y=o.a+(o.v>0?PI/2:-PI/2)}o.position.x=Math.sin(o.a)*o.r;o.position.z=Math.cos(o.a)*o.r*.95;passo(o,t*.7+i,n?0:.7);batti(o,t,i)});
   if(vic!=bC){bC=vic;if(vic){bolla.textContent=rnd(PASSANTI);tic()}}}else if(scena!=paese&&dove!='sala')bC=null;
- if(dove=='sala'&&!bloc){fumT-=dt;if(fumT<=0){const id=sala.r.id,lg=sala.r.lingua||'it';if(bC){bC=null;fumT=2.6}else{const E=ESCLAMAZIONI[id],be=sala.clienti.find(c=>c.dia),c=be||rnd(sala.clienti),f=!fumN?ENTRATA[id]:be?E[giroD++%E.length]:rnd(E);bC=fumN?c.o:giulia;bolla.innerHTML=fr(f);if(sala.r.lingua||id=='corallo')parlato([f],lg,fumN?(c.m?.8:1.05):1.3);fumT=2.8;fumN++}}}
+ if(dove=='sala'&&!bloc){fumT-=dt;if(fumT<=0){const id=sala.r.id,lg=sala.r.lingua||'it';if(bC){bC=null;fumT=2.6}else{const E=ESCLAMAZIONI[id],be=sala.clienti.find(c=>c.dia),c=be||rnd(sala.clienti),f=!fumN?ENTRATA[id]:be?E[giroD++%E.length]:rnd(E);bC=fumN?c.o:giulia;bolla.innerHTML=fr(f);if(sala.r.lingua||id=='corallo')parlato([f],lg,fumN?c:IO);fumT=2.8;fumN++}}}
  if(dove=='sala')sala.clienti.forEach((c,i)=>{c.f.rotation.y=t*2;c.f.position.y=3+Math.sin(t*3+i)*.1;batti(c.o,t,i*.9);c.o.u.testa.rotation.z=Math.sin(t*1.5+i)*.06;if(c.salta>0){c.salta-=dt;c.o.position.y=.15+Math.abs(Math.sin(c.salta*9))*.28;c.o.u.bs.rotation.z=-2.4;c.o.u.bd.rotation.z=2.4}else{c.o.position.y=.15;c.o.u.bs.rotation.z=-.35;c.o.u.bd.rotation.z=.35}
   let a=Math.atan2(pos.x-c.o.position.x,pos.z-c.o.position.z);c.o.u.testa.rotation.y+=(Math.max(-.7,Math.min(.7,a))-c.o.u.testa.rotation.y)*Math.min(1,dt*4)});
  // camera
@@ -266,7 +263,7 @@ let pr=0,lenti=0,quanti=0;const giro=n=>{if(!window.giuliaFermo)requestAnimation
  // se il telefono fatica, abbassa un po' la nitidezza invece di andare a scatti
  if(v<.5){quanti++;lenti+=v;if(quanti==90){if(lenti/90>.026&&PR>1){PR=Math.max(1,PR-.35);R.setPixelRatio(PR);mis()}quanti=lenti=0}}};
 $('via').textContent='Un momento…';const attendi=Promise.race([collega,new Promise(f=>setTimeout(f,6000))]).then(()=>{$('via').disabled=false;$('via').textContent=S.xp?'Continua':'Gioca';hud();controlla()});
-$('via').onclick=()=>{if(!resta())return controlla();try{if(SY){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.speak(u)}}catch{}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch{}festa();$('ini').remove();$('hud').hidden=$('meta').hidden=false;dove='paese';hud()};
+$('via').onclick=()=>{if(!resta())return controlla();try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();VOCI.audio(AC)}catch{}festa();$('ini').remove();$('hud').hidden=$('meta').hidden=false;dove='paese';hud()};
 pronto=true;hud();controlla();requestAnimationFrame(giro);
 Object.assign(prova,{S,agg,pos,entra:i=>entra(EDI.find(e=>e.id==i)),cl:i=>parla(sala.clienti[i]),disegna:()=>R.render(scena,cam),info:R.info,vicino:()=>vicino,hud,moda,libreria,conta,controlla,T:()=>T,setT:t=>{T=t},LIM,FIN,fum:()=>bolla.innerText});window.giuliaProva=prova;
 }
