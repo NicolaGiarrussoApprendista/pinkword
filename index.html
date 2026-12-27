@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Il paese di Giulia</title>
+<meta name="description" content="Un paese rosa, tanti ristoranti e clienti simpatici.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffb3d0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Giulia"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png">
+<meta property="og:title" content="Il paese di Giulia"><meta property="og:description" content="Un paese rosa, tanti ristoranti e clienti simpatici.">
+<meta property="og:image" content="https://nicolagiarrussoapprendista.github.io/pinkword/icona-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#5a1238;--rosa:#ff4f93;--carta:#fff6f9;--velo:#ffd9e7;--oro:#ffc23d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;margin:0;height:100%;overflow:hidden;background:#ffb3d0;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+h1,h2,button,b.n{font-family:Fredoka,Nunito,system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font-size:16px;font-weight:600;color:var(--ink);border:0;border-radius:18px;min-height:46px;padding:9px 16px;background:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.p{background:var(--rosa);color:#fff;background:#d82a72}button:active{transform:scale(.97)}button:disabled{opacity:.5}
+[hidden]{display:none!important}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#hud>*{pointer-events:auto}
+.pill{background:var(--carta);border-radius:18px;padding:7px 14px;min-height:46px;display:flex;align-items:center;gap:7px;font:600 18px Fredoka,sans-serif}
+#grado{flex:1;flex-direction:column;align-items:stretch;gap:4px;font-size:15px}
+#grado i{display:block;height:7px;border-radius:9px;background:var(--velo);overflow:hidden}#grado i b{display:block;height:100%;background:var(--rosa)}
+#meta{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));left:10px;right:10px;text-align:center;pointer-events:none}
+#meta span{display:inline-block;background:#5a1238e0;color:#fff;border-radius:14px;padding:5px 13px;font-size:14px}
+.st{width:20px;height:20px;flex:none}
+#az{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:19px;min-height:58px;padding:0 28px;border-radius:30px;white-space:nowrap;box-shadow:0 5px 0 #97134a}
+#joy{position:fixed;width:104px;height:104px;margin:-52px;border-radius:50%;background:#ffffff66;border:3px solid #fff;pointer-events:none}
+#joy i{position:absolute;left:29px;top:29px;width:40px;height:40px;border-radius:50%;background:#fff}
+.fum{position:fixed;left:0;top:0;background:#fff;border-radius:16px;padding:7px 12px;font-size:14px;max-width:190px;pointer-events:none;text-align:center}
+#pan{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:620px;max-height:78%;overflow-y:auto;background:var(--carta);border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pan.su{animation:su .25s ease-out}@keyframes su{from{transform:translateY(40px);opacity:.3}}
+#pan h2{margin:0 0 4px;font-size:24px;line-height:1.1}#pan p{margin:8px 0 14px;font-size:17px}#pan .s{font-size:14px;margin:0 0 10px;color:#8a3a62}
+.col{display:grid;gap:9px}.col button{text-align:left;background:var(--velo)}.col button.p{background:#d82a72;text-align:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.g2 button{background:var(--velo);min-height:62px;line-height:1.2}.g2 button.on{background:#d82a72;color:#fff}
+.g2 small{display:block;font:800 13px Nunito,system-ui,sans-serif;margin-top:3px}
+.py,.tr{display:block;font:600 14px/1.35 Nunito,system-ui,sans-serif}.py{color:#a32a62}.tr{color:#7a3c5c;font-style:italic}.p .tr,.p .py{color:#fff}#pan p.est{font-size:20px;line-height:1.3;margin:8px 0 10px}#pan p.est small{margin-top:3px}
+.row{display:flex;gap:9px;margin-top:10px}.row button{flex:1}.row button:not(.p){background:var(--velo)}
+.lib{display:grid;gap:9px;margin-bottom:10px}.lib button{display:grid;grid-template-columns:14px 1fr auto;gap:12px;text-align:left;background:var(--velo);align-items:center;padding-left:10px}
+.lib i{width:14px;height:48px;border-radius:4px}.lib small{display:block;font:600 14px Nunito,system-ui,sans-serif}
+#av{position:fixed;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;font:600 18px Fredoka,system-ui,sans-serif;border-radius:20px;padding:12px 20px;text-align:center;pointer-events:none;max-width:86%;transition:opacity .4s}
+#ini{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(8vh + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
+#ini h1{margin:0;font-size:clamp(44px,13vw,76px);line-height:.95;color:#fff;-webkit-text-stroke:10px #c21f66;paint-order:stroke fill}
+#ini p{background:var(--carta);border-radius:20px;padding:12px 18px;max-width:360px;margin:0 0 14px}
+#ini button{pointer-events:auto;font-size:21px;min-height:60px;padding:0 44px;border-radius:32px}
+#min{background:#d82a72!important}
+#rip{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;background:#ffc0d9f2;z-index:5}
+#rip h2{margin:0;font-size:36px;line-height:1.05;color:#a3164f}#rip p{margin:0;max-width:330px;font-size:18px}#rio{display:block;font:700 60px/1.1 Fredoka,system-ui,sans-serif;color:#d82a72}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Il paese di Giulia"></canvas>
+<div id="hud" hidden>
+ <div class="pill"><svg class="st" viewBox="0 0 24 24"><path fill="#ffc23d" stroke="#c98500" stroke-width="1.5" d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z"/></svg><span id="tok">0</span></div>
+ <div class="pill" id="grado"><span id="gn"></span><i><b id="gb"></b></i></div>
+ <button id="snd" aria-label="Suoni">Suoni sì</button>
+</div>
+<div id="meta" hidden><span id="mt"></span> <span id="min" aria-label="Tempo di gioco rimasto"></span></div>
+<div id="joy" hidden><i></i></div>
+<div id="fum"></div>
+<button id="az" class="p" hidden></button>
+<div id="pan" role="dialog" hidden></div>
+<div id="av" role="status" style="opacity:0"></div>
+<div id="rip" role="dialog" aria-label="Pausa" hidden><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4f93" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path fill="#ffc23d" d="M17 3l.9 2 2.100.200-1.600 1.500.500 2.100L17 7.700l-1.900 1.100.500-2.100L14 5.200l2.100-.200z"/></svg><h2>Giulia va a riposare</h2><p>Hai giocato 35 minuti: è il momento di una pausa.</p><p>Il paese riapre alle <b id="rio"></b></p><p>I tuoi progressi sono al sicuro. Fai due passi, chiama qualcuno o apri un libro vero.</p></div>
+<div id="ini"><h1>Il paese di Giulia</h1><div><p id="itx">Trascina il dito per camminare, o tocca dove vuoi andare. Si gioca 35 minuti ogni 8 ore.</p><button class="p" id="via" disabled>Un momento…</button></div></div>
+<script src="three.min.js?v=1"></script>
+<script src="dati.js?v=1"></script>
+<script src="lingue.js?v=1"></script>
+<script src="gioco.js?v=1"></script>
+</body></html>
