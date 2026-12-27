@@ -123,12 +123,12 @@ function stanza(col,muro,nome){const s=new THREE.Scene();s.background=new THREE.
  m('b',muro,s,0,2.4,-6.5,14,5,.3);for(const k of[-1,1])m('b',muro,s,k*7,2.4,0,.3,5,13);m('b',col,s,0,.55,-6.32,14,1.1,.1);
  for(const k of[-1,1]){m('b','#fff',s,k*4.6,3,-6.3,2.2,1.9,.1);m('b',luce('#ffd0b8'),s,k*4.6,3,-6.24,1.9,1.6,.06);m('b','#fff',s,k*4.6,3,-6.2,.08,1.6,.05)}
  m(new THREE.PlaneGeometry(4.8,1.05),scritta(nome,col),s,0,3.1,-6.2);m('b',col,s,0,.04,6,2.4,.05,.9);s.add(lucci(60,()=>[(Math.random()-.5)*13,.3+Math.random()*4,(Math.random()-.5)*12],.09));return s}
-const TAV=[[-2.95,-1.9],[2.95,-1.9],[-2.95,2.6],[2.95,2.6]];
+const TAV=[[-2.95,-1.9],[2.95,-1.9],[-2.95,2.6],[2.95,2.6]],TAV5=[[-3.8,-1.9],[3.8,-1.9],[-2.95,2.6],[2.95,2.6],[0,-1.9]];
 const sale=RISTORANTI.map(r=>{const s=stanza(r.col,r.muro,r.nome),col=[];
  m('b',r.col,s,0,.6,-4.7,5,1.2,1);m('b','#fff',s,0,1.23,-4.7,5.3,.1,1.2);for(let i=0;i<5;i++){m('c','#fff',s,-1.8+i*.9,1.32,-4.6,.3,.06,.3);m('s',['#ffc23d','#ff6fa8','#58c2a8','#fff','#a980e0'][i],s,-1.8+i*.9,1.42,-4.6,.18,.13,.18)}
  col.push([-1.6,-4.7,1.3],[0,-4.7,1.3],[1.6,-4.7,1.3]);
  for(const k of[-1,1]){m('c','#fff',s,k*6.1,.35,-5.4,.42,.7,.42);m('s','#ff9cc8',s,k*6.1,1.2,-5.4,.6,.7,.6);m('s','#ff8fbd',s,k*5.8,1.6,-5,.17)}
- const cl=r.clienti.map((c,i)=>{const[x,z]=TAV[i];ombra(s,x,z-.2,1.7);m('c','#fff',s,x,.95,z,1.15,.1,1.15);m('c',r.col,s,x,.9,z,1.2,.06,1.2);m('c','#fff',s,x,.45,z,.13,.9,.13);m('b',r.col,s,x,1,z-1.55,.9,1.1,.14);m('c','#fff',s,x+.5,1.02,z+.3,.28,.04,.28);m('c','#fff',s,x-.6,1.12,z,.08,.22,.08);m('s','#ff4f93',s,x-.6,1.32,z,.14);
+ const cl=r.clienti.map((c,i)=>{const[x,z]=(r.clienti.length>4?TAV5:TAV)[i];ombra(s,x,z-.2,1.7);m('c','#fff',s,x,.95,z,1.15,.1,1.15);m('c',r.col,s,x,.9,z,1.2,.06,1.2);m('c','#fff',s,x,.45,z,.13,.9,.13);m('b',r.col,s,x,1,z-1.55,.9,1.1,.14);m('c','#fff',s,x+.5,1.02,z+.3,.28,.04,.28);m('c','#fff',s,x-.6,1.12,z,.08,.22,.08);m('s','#ff4f93',s,x-.6,1.32,z,.14);
   const o=persona(c.look);o.position.set(x,.15,z-1.08);s.add(o);const f=m(starG,'#ffc23d',s,x,3,z-1.1,.22);col.push([x,z-.35,1.55]);return{...c,o,f,x,z,fatto:false}});
  return{scena:s,col,clienti:cl,r,box:1}});
 const casa=(()=>{const s=stanza('#ff8fbd','#ffe3ee','Casa di Giulia'),o={},col=[[-4.6,-4.3,1.9]];m('b','#fff',s,-4.6,.35,-4.3,2.6,.7,3.6);m('b','#ff8fbd',s,-4.6,.78,-3.7,2.5,.3,2.4);m('s','#fff',s,-4.6,.95,-5.4,.9,.22,.45);m('b','#ff6fa8',s,-4.6,1.1,-6.1,2.8,1.7,.2);
@@ -155,22 +155,19 @@ const guad=(t,x)=>{S.tok+=t;S.xp+=x;hud()};
 const pan=(h,az={})=>{bloc=true;meta=null;joy.on=false;$('joy').hidden=true;$('az').hidden=true;const p=$('pan');p.innerHTML=h;p.hidden=false;p.scrollTop=0;p.classList.remove('su');void p.offsetWidth;p.classList.add('su');p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{tic();const[k,v]=b.dataset.a.split(':');az[k](v,b)})};
 const chiudi=()=>{zitto();$('pan').hidden=true;bloc=false;fuoco=null;if(sala)sala.clienti.forEach(o=>{o.o.visible=true;o.f.visible=!o.fatto});hud()};
 const bt=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
-const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 /* ---------- voci ---------- */
 const fr=f=>typeof f=='string'?f:`<span lang="${/[\u4e00-\u9fff]/.test(f[0])?'zh-CN':/[öü]|Pota|gnara|Come ala|Che bu|edóm|Mòla/.test(f[0])?'lmo':'en'}">${f[0]}</span>${f[2]?`<small class="py">${f[2]}</small>`:''}${f[1]?`<small class="tr">${f[1]}</small>`:''}`;
 const zitto=VOCI.zitto;const parlato=(ff,lg,c,coda)=>{if(S.suoni)VOCI.di(ff,lg,c.nome,c.m,coda)};const IO={nome:'Giulia'};
 function parla(c){fuoco=c;const lato=c.x>0?-1:1;pos.set(c.x+lato*1.75,0,c.z-.95);giulia.rotation.y=-lato*.75;sala.clienti.forEach(o=>o.o.visible=o.f.visible=o.z<=c.z&&(o==c||!o.fatto||o.z<=c.z));sala.clienti.forEach(o=>o.f.visible=!o.fatto&&o.z<=c.z);const k=sala.r.id+c.nome,v=S.visite[k]||0,r=sala.r,lg=r.lingua||'it',L=LINGUE[lg],it=lg=='it';
  const saluto=v?rnd([...L.torna,c.ciao]):c.ciao;
- const ord=mix(r.menu).slice(0,Math.min(4,2+(v>0)+(S.xp>150))),mai=r.menu.find(x=>!ord.includes(x));let bonus=0,ripeti=0,reaz=null;prova.ord=ord;
+ const quanti=Math.min(4,2+(v>0)+(S.xp>150)),scelti=(window.ORDINI?.[c.nome]||[]).filter(o=>o.p.length==quanti),scelto=scelti.length?rnd(scelti):null,ord=scelto?scelto.p:mix(r.menu).slice(0,quanti),mai=scelto?scelto.no:r.menu.find(x=>!ord.includes(x));let bonus=0,ripeti=0,reaz=null;prova.ord=ord;if(S.suoni){VOCI.prepara('Giulia',[...c.r,L.grazie]);VOCI.prepara(c.nome,[L.bene,L.gentile,...L.err,c.ok[v%c.ok.length],...frasiOrdine(r,lg,ord,mai)])}
  const D=k=>c.dia?ESCLAMAZIONI[r.id][c.dia[k][v%c.dia[k].length]]:null,sal=[D('ciao'),saluto].filter(Boolean);
  const V=x=>it?x:r.voci[x][0],Y=x=>r.voci[x][1];
  const asc=f=>VOCI.puo(lg,c.nome,f)?bt('h','Ascolta'):'',sente=f=>()=>parlato(f,lg,c);
  const frasi=(...a)=>a.filter(Boolean).map(f=>`<p class="${it?'':'est'}">${fr(f)}</p>`).join('');
  pan(`<h2>${c.nome}</h2>${frasi(...sal)}<div class="col">${[0,1].map(i=>bt('r:'+i,fr(c.r[i]))).join('')}${asc(sal)}</div>`,{h:sente(sal),r:i=>{bonus=+i==c.tipo?3:1;reaz=bonus==3?L.bene:L.gentile;ordina(true,c.r[i])}});parlato(sal,lg,c);
- function ordina(primo,detto){const b=(a,f)=>`<b>${a.map(f).join('</b>, <b>')}</b>`;let O,no;
-  if(it){O=[`Allora, vorrei ${lista(ord)}.`];no=[`${mai} stasera no, grazie.`]}
-  else if(lg=='en'){O=[`I’d like ${ord.length>1?ord.slice(0,-1).map(V).join(', ')+' and '+V(ord[ord.length-1]):V(ord[0])}, please.`,`Vorrei ${lista(ord)}, per favore.`];no=[`No ${V(mai).replace(/^a pot of /,'')} tonight, thank you.`,`${mai}: stasera no, grazie.`]}
-  else{O=[`我想要${ord.map(V).join('、')}。`,`Vorrei ${lista(ord)}.`,`Wǒ xiǎng yào ${ord.map(Y).join(', ')}.`];no=[`今天不要${V(mai)}，谢谢。`,`${mai}: oggi no, grazie.`,`Jīntiān bú yào ${Y(mai)}, xièxie.`]}
+ function ordina(primo,detto){let O,no;
+  [O,no]=frasiOrdine(r,lg,ord,mai);
   const tutto=[primo&&reaz,O,primo&&no].filter(Boolean);
   pan(`<h2>${c.nome}</h2>${frasi(...tutto)}<p class="s">Tieni a mente l’ordine: poi lo segni sul taccuino${it?'':', nella sua lingua'}.</p><div class="col">${asc(tutto)}${bt('v','Segno tutto!','p')}</div>`,{v:tacc,h:sente(tutto)});
   if(detto)parlato([detto],lg,IO);parlato(tutto,lg,c,!!detto)}
@@ -204,7 +201,7 @@ let giroD=0,fumT=0,fumN=0,camOk=false,ultimo=null;
 function entra(e){if(e.tipo=='moda')return moda();if(e.tipo=='libri')return libreria();if(e.tipo=='dolci')return dolci();ultimo=e;
  if(e.tipo=='casa'){vai(casa.scena,'casa',0,4.6);if(!S.casa.length)avviso('Casa tua! Arredala dalla Boutique');return}
  if(S.letti.length<e.libri){giu();return avviso(`${e.nome} apre quando avrai letto ${e.libri==1?'un libro':e.libri+' libri'}`)}
- sala=sale[e.idx];sala.clienti.forEach(c=>{c.fatto=false;c.f.visible=true});vai(sala.scena,'sala',0,4.6);fumT=.5;fumN=0}
+ sala=sale[e.idx];sala.clienti.forEach(c=>{c.fatto=false;c.f.visible=true});vai(sala.scena,'sala',0,4.6);{if(S.suoni){VOCI.prepara('Giulia',[ENTRATA[sala.r.id]]);sala.clienti.forEach(c=>VOCI.prepara(c.nome,[c.ciao]))}}fumT=.5;fumN=0}
 const esci=()=>{vai(paese,'paese',ultimo.px*.92,ultimo.pz*.92);sala=null};
 function cerca(){if(dove=='paese'){const e=EDI.find(e=>Math.hypot(pos.x-e.px,pos.z-e.pz)<2.3);return e&&{t:e.tipo=='rist'&&S.letti.length<e.libri?'Bussa: '+e.nome:'Entra: '+e.nome,f:()=>entra(e)}}
  if(dove=='sala'){const c=sala.clienti.filter(c=>!c.fatto).map(c=>[Math.hypot(pos.x-c.x,pos.z-c.z+.35),c]).sort((a,b)=>a[0]-b[0])[0];if(c&&c[0]<2.7)return{t:'Parla con '+c[1].nome,f:()=>parla(c[1])}}

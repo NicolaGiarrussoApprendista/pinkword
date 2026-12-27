@@ -77,3 +77,10 @@ MALINTESI.giada={libro:'bull',titolo:'La battaglia del conto',giusta:0,
  t:'Due amici si strappano il conto di mano, a voce alta. Al tavolo vicino si spaventano: «Stanno litigando! Chiamiamo qualcuno?»',
  o:['Spiego che ognuno insiste per offrire: è un gesto di affetto, con le sue regole.','Divido il conto a metà e chiudo la faccenda.','Chiedo ai due di abbassare la voce.'],
  s:'Tutti ridono, e alla fine paga Wei. Sembrava caos, invece c’erano regole che i due conoscevano bene. Bull dice qualcosa di simile degli Stati: anche senza un capo può esserci un ordine.'};
+
+// Come un cliente ordina: [ordine, piatto che non vuole]. La usano il gioco e lo strumento che genera le voci.
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const frasiOrdine=(r,lg,ord,mai)=>{const V=x=>r.voci[x][0],Y=x=>r.voci[x][1];
+ if(lg=='it')return[[`Allora, vorrei ${lista(ord)}.`],[`${mai} stasera no, grazie.`]];
+ if(lg=='en')return[[`I’d like ${ord.length>1?ord.slice(0,-1).map(V).join(', ')+' and '+V(ord[ord.length-1]):V(ord[0])}, please.`,`Vorrei ${lista(ord)}, per favore.`],[`No ${V(mai).replace(/^a pot of /,'')} tonight, thank you.`,`${mai}: stasera no, grazie.`]];
+ return[[`我想要${ord.map(V).join('、')}。`,`Vorrei ${lista(ord)}.`,`Wǒ xiǎng yào ${ord.map(Y).join(', ')}.`],[`今天不要${V(mai)}，谢谢。`,`${mai}: oggi no, grazie.`,`Jīntiān bú yào ${Y(mai)}, xièxie.`]]};

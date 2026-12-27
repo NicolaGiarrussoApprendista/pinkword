@@ -17,7 +17,10 @@ const RISTORANTI = [
     ok:['Wunderbar! Tu capisci anche quello che io non so dire.','Torno ogni estate per il lago. Da oggi, anche per come lavori.','Perfetto! Tu sei la migliore insegnante di italiano.']},
    {nome:'Teo',m:1,look:{pelle:'#d9a07c',capelli:'#4b2c36',taglio:'ricci',abito:'#ffc55c'},tipo:1,
     ciao:'Ehi Giulia! Ho l’esame domani: dammi cibo e coraggio.',r:['Respira, andrà bene. Cosa ti porto?','Coraggio in omaggio, il dolce si paga!'],
-    ok:['Ordine perfetto. Il trenta e lode però te lo meriti tu!','Sei la persona più in gamba del paese, e ho fatto un sondaggio.','Ma come fai? Io dimentico dove ho messo la matita. È sull’orecchio.']}]},
+    ok:['Ordine perfetto. Il trenta e lode però te lo meriti tu!','Sei la persona più in gamba del paese, e ho fatto un sondaggio.','Ma come fai? Io dimentico dove ho messo la matita. È sull’orecchio.']},
+   {nome:'Dima',m:1,look:{pelle:'#f4cdb4',capelli:'#6b4a35',taglio:'corti',abito:'#8a9bd8',barba:1},tipo:1,
+    ciao:'Ciao Giulia! Oggi giornata infinita, però adesso ti vedo e mi è già passata.',r:['Siediti, che ti porto qualcosa di buono.','Guarda che la medicina la metto sul conto!'],
+    ok:['No vabbè, ti sei ricordata tutto! Ma come fai?','Senti, tu sei troppo forte. Lo dico a tutti, giuro.','Dai, è perfetto. Con te si mangia bene e si ride pure.']}]},
  {id:'lampone',nome:'Dar Lampone',terra:'Marocco',col:'#e0457b',muro:'#ffc2d6',libri:1,
   menu:['Tajine di verdure','Cuscus','Harira','Msemen','Briouat','Tè alla menta'],
   clienti:[
