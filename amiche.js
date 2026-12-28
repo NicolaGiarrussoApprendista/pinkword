@@ -1,6 +1,6 @@
 // Giocare con le amiche: stanza con link, presenza, saluti e ballo insieme.
 // Tra i telefoni passano solo nome scelto, aspetto, posizione, mossa di ballo e saluti già scritti. Niente testo libero e niente archivio.
-const RETE = {chiave:''}; // chiave Ably limitata al gioco
+const RETE = {chiave:'2RTsKQ.xL3Djg:MGB_y3wQw6zO7WIDtuoESJmAvrnpVT9DuK8AHaLHV3c'}; // chiave Ably limitata al gioco
 const STANZA_MAX = 6;
 const SALUTI = ['Ciao!','Ahah!','Che bella che sei!','Ti voglio bene','Venite qui!','Andiamo a ballare!','Bravissima!','Devo andare, a dopo!'];
 const ASPETTO = [
@@ -12,12 +12,14 @@ const daAspetto = a => {const i=k=>{const n=+String(a||'')[k];return ASPETTO[k].
 
 /* Collegamento: Ably, un canale per stanza. La libreria (ably.min.js) si scarica solo quando serve.
    La chiave è pubblica: deve poter solo pubblicare e ricevere sui canali "pinkword:*". */
-const caricaAbly = () => window.Ably?Promise.resolve():caricaAbly.p??=new Promise((si,no)=>{const s=document.createElement('script');s.src='ably.min.js?v=2.30.0';s.onload=si;s.onerror=()=>{caricaAbly.p=null;s.remove();no()};document.head.append(s)});
+const caricaAbly = () => window.AblyPubSub?Promise.resolve():caricaAbly.p??=new Promise((si,no)=>{const s=document.createElement('script');s.src='ably.min.js?v=3.4.1';s.onload=si;s.onerror=()=>{caricaAbly.p=null;s.remove();no()};document.head.append(s)});
+// nome casuale del telefono: resta uguale, perché Ably conta i telefoni diversi di ogni mese (500 gratis)
+const telefono = () => {const K='giulia.telefono',n=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');let v;try{v=localStorage.getItem(K);if(!/^[0-9a-f]{24}$/.test(v||''))localStorage.setItem(K,v=n())}catch{v=v||n()}return v};
 const creaRete = (stanza,{ricevi,stato}) => {
  let ab=null,can=null,chiuso=false,unita=false,attesa=0;
  const segna=v=>{if(!chiuso&&v!=unita){unita=v;stato(v)}};
  const apri=()=>caricaAbly().then(()=>{if(chiuso||ab)return;
-  ab=new Ably.Realtime({key:RETE.chiave,echoMessages:false,queueMessages:false,useBinaryProtocol:false,disconnectedRetryTimeout:3000,suspendedRetryTimeout:8000,logLevel:0});
+  ab=AblyPubSub.createClient({key:RETE.chiave,clientId:telefono(),useTokenAuth:true,echoMessages:false,queueMessages:false,useBinaryProtocol:false,disconnectedRetryTimeout:3000,suspendedRetryTimeout:8000,logLevel:0});
   can=ab.channels.get('pinkword:'+stanza);can.on(c=>segna(c.current=='attached'&&ab.connection.state=='connected'));
   ab.connection.on(c=>segna(c.current=='connected'&&can.state=='attached'));
   can.subscribe('g',m=>{if(!chiuso)ricevi(m.data)}).catch(()=>{})}).catch(()=>{if(!chiuso)attesa=setTimeout(apri,5000)});
